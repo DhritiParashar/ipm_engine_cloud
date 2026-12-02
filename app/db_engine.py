@@ -773,7 +773,9 @@ def seed_full_pyq_archive_to_postgres():
                 "ans": str(ans), "exp": exp, "yr": yr, "ex": ex_name
             })
 
-seed_full_pyq_archive_to_postgres()
+# BG_THREAD_PYQ_SEED
+import threading as _seed_thr
+_seed_thr.Thread(target=seed_full_pyq_archive_to_postgres, daemon=True).start()
 
 def get_pyq_questions_from_db(exam: str = "ALL", year: str = "ALL") -> list:
     with engine.begin() as conn:
