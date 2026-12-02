@@ -6,7 +6,7 @@ import hmac
 import hashlib
 import secrets
 from datetime import datetime, timezone
-from sqlalchemy import create_engine, Column, Integer, String, Text, Boolean, Float, DateTime, ForeignKey
+from sqlalchemy import text, create_engine, Column, Integer, String, Text, Boolean, Float, DateTime, ForeignKey
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 def _load_local_env():
@@ -736,6 +736,23 @@ def seed_full_pyq_archive_to_postgres():
          "2024", "IIM Bangalore")
     ]
 
+    TO_PG_SCHEMA_MIGRATION_V1
+    
+    if "postgresql" in str(engine.url).lower() or "postgres" in str(engine.url).lower():
+        with engine.begin() as m_conn:
+            for ddl in [
+                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS is_pyq BOOLEAN DEFAULT FALSE",
+                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS pyq_year VARCHAR(32)",
+                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS pyq_exam VARCHAR(64)",
+                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS source_tag VARCHAR(64)",
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_questions_q_code_unique ON questions (q_code)"
+            ]:
+                try:
+                    m_conn.execute(text(ddl))
+                except Exception:
+                    pass
+    pt Exception:
+    pass
     with engine.begin() as conn:
         for q_code, tags, sec, qtype, topic, prompt, opts, ans, exp, yr, ex_name in pyq_records:
             conn.execute(text("""
