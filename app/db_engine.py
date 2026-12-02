@@ -29,6 +29,27 @@ DATABASE_URL = RAW_DB_URL if RAW_DB_URL else f"sqlite:///{LOCAL_SQLITE_PATH}"
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, connect_args=connect_args, pool_pre_ping=True)
+
+# TOP_PG_SCHEMA_GUARD_V2
+try:
+    from sqlalchemy import text as _pg_text
+    if "postgres" in str(engine.url).lower():
+        with engine.begin() as _pg_conn:
+            for _ddl in [
+                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS is_pyq BOOLEAN DEFAULT FALSE",
+                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS pyq_year VARCHAR(32)",
+                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS pyq_exam VARCHAR(64)",
+                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS source_tag VARCHAR(64)",
+                "DELETE FROM questions a USING questions b WHERE a.ctid < b.ctid AND a.q_code = b.q_code AND a.q_code IS NOT NULL",
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_questions_q_code_unique ON questions (q_code)"
+            ]:
+                try:
+                    _pg_conn.execute(_pg_text(_ddl))
+                except Exception:
+                    pass
+except Exception:
+    pass
+
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
@@ -1627,22 +1648,3 @@ def initiate_password_reset_otp(email: str) -> dict:
         return {"ok": False, "error": f"Reset OTP Error: {exc}"}
     finally:
         db.close()
-
-# STANDALONE_PG_SCHEMA_GUARD
-try:
-    from sqlalchemy import text as _pg_text
-    if "engine" in globals() and ("postgres" in str(engine.url).lower()):
-        with engine.begin() as _pg_conn:
-            for _ddl in [
-                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS is_pyq BOOLEAN DEFAULT FALSE",
-                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS pyq_year VARCHAR(32)",
-                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS pyq_exam VARCHAR(64)",
-                "ALTER TABLE questions ADD COLUMN IF NOT EXISTS source_tag VARCHAR(64)",
-                "CREATE UNIQUE INDEX IF NOT EXISTS idx_questions_q_code_unique ON questions (q_code)"
-            ]:
-                try:
-                    _pg_conn.execute(_pg_text(_ddl))
-                except Exception:
-                    pass
-except Exception:
-    pass
