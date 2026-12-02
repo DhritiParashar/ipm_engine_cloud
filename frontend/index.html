@@ -1275,5 +1275,57 @@
 })();
 </script>
 
+
+<!-- UNIVERSAL_SPLIT_PANE_SCROLL_V1 -->
+<style>
+  @media (min-width: 1024px) {
+    .goalisb-split-pane {
+      max-height: calc(100vh - 235px) !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      padding-right: 6px;
+    }
+    .goalisb-split-pane::-webkit-scrollbar {
+      width: 6px;
+    }
+    .goalisb-split-pane::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .goalisb-split-pane::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.55);
+      border-radius: 9999px;
+    }
+    .goalisb-split-pane::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.85);
+    }
+  }
+</style>
+<script>
+(function () {
+  function enforceConsistentSplitScroll() {
+    // Target every 12-column desktop split layout across Tabs 1, 2, 3, 6 & 7
+    document.querySelectorAll("div.grid").forEach(grid => {
+      if (!grid.className || !grid.className.includes("lg:grid-cols-12")) return;
+      // Skip full-mock active exam simulator (Tab 4/5) if it has a live countdown clock
+      if (grid.querySelector("#cbt-clock, #pm-clock, #mock-live-timer")) return;
+
+      const panes = Array.from(grid.children).filter(el =>
+        el.className && /lg:col-span-(4|5|7|8)/.test(el.className)
+      );
+      if (panes.length >= 2) {
+        panes.forEach(p => {
+          if (!p.classList.contains("goalisb-split-pane")) {
+            p.classList.add("goalisb-split-pane");
+          }
+        });
+      }
+    });
+  }
+
+  setInterval(enforceConsistentSplitScroll, 300);
+  window.addEventListener("DOMContentLoaded", enforceConsistentSplitScroll);
+})();
+</script>
+
 </body>
 </html>

@@ -8,3 +8,5 @@ venv/
 _uvicorn_*
 *.db
 *.sqlite*
+_uvicorn_*.log
+*.sqlite3
