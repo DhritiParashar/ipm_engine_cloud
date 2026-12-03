@@ -654,10 +654,30 @@ window.handleRegStep2Verify = async function () {
   }
 };
 
-// EXACT FASTAPI /api/auth/register-otp/init & /verify HANDLER
+// CLEAN, SYNTAX-VERIFIED 2-STEP EMAIL OTP REGISTRATION HANDLER
 (function () {
   window._REG_CHALLENGE_ID = window._REG_CHALLENGE_ID || null;
   window._REG_PENDING_DATA = window._REG_PENDING_DATA || null;
+
+  function showRegFeedback(msg, isError) {
+    let box = document.getElementById("reg-inline-feedback");
+    if (!box) {
+      const step1Btn = document.querySelector("#reg-step1 button");
+      if (step1Btn && step1Btn.parentElement) {
+        box = document.createElement("div");
+        box.id = "reg-inline-feedback";
+        step1Btn.parentElement.insertBefore(box, step1Btn);
+      }
+    }
+    if (box) {
+      box.className = isError
+        ? "p-3 rounded-xl bg-rose-950/90 border border-rose-500 text-rose-200 text-xs font-semibold"
+        : "p-3 rounded-xl bg-emerald-950/90 border border-emerald-500 text-emerald-200 text-xs font-semibold";
+      box.innerHTML = msg;
+    }
+    const dashMsg = document.getElementById("dash-msg");
+    if (dashMsg) dashMsg.textContent = msg.replace(/<[^>]+>/g, "");
+  }
 
   window.handleRegStep1 = async function () {
     const name  = (document.getElementById("reg-name")?.value || "").trim();
@@ -666,16 +686,15 @@ window.handleRegStep2Verify = async function () {
     const phone = (document.getElementById("reg-phone")?.value || "").trim();
     const email = (document.getElementById("reg-email")?.value || "").trim();
     const pass  = (document.getElementById("reg-pass")?.value || "").trim();
-    const msgEl = document.getElementById("dash-msg");
 
-    if (msgEl) { msgEl.textContent = ""; msgEl.className = "text-xs text-rose-400 font-medium"; }
     if (!name || !email || pass.length < 4) {
-      if (msgEl) msgEl.textContent = "Please enter your full name, valid email, and password (min 4 chars).";
+      showRegFeedback("Please enter your Full Name, Email Address, and a Password (at least 4 characters).", true);
       return;
     }
 
     const btn = document.querySelector("#reg-step1 button");
-    if (btn) { btn.disabled = true; btn.textContent = "Dispatching OTP to " + email + "..."; }
+    if (btn) { btn.disabled = true; btn.textContent = "Sending OTP to " + email + "..."; }
+    showRegFeedback("Connecting to GOALisB SMTP Mailer for <strong>" + email + "</strong>...", false);
 
     try {
       const res = await fetch("/api/auth/register-otp/init", {
@@ -692,7 +711,7 @@ window.handleRegStep2Verify = async function () {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.ok === false) {
-        throw new Error(data.error || data.detail || "Unable to send OTP email.");
+        throw new Error(data.error || data.detail || "Unable to dispatch OTP email.");
       }
 
       window._REG_CHALLENGE_ID = data.challenge_id || data.ref_id;
@@ -707,10 +726,10 @@ window.handleRegStep2Verify = async function () {
       if (step1) step1.classList.add("hidden");
       if (step2) step2.classList.remove("hidden");
       if (banner) {
-        banner.innerHTML = `<strong>&#9993; Verification OTP Sent!</strong> Check your inbox at <strong>${email}</strong> (Ref #${window._REG_CHALLENGE_ID}) and enter the 6-digit Email OTP below.`;
+        banner.innerHTML = "<strong>&#9993; Verification OTP Sent!</strong> Check your inbox at <strong>" + email + "</strong> (Ref #" + window._REG_CHALLENGE_ID + ") and enter the 6-digit Email OTP below.";
       }
     } catch (err) {
-      if (msgEl) msgEl.textContent = err.message || "Failed to initiate OTP email.";
+      showRegFeedback(err.message || "Failed to send OTP email.", true);
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = "Step 1: Send Email & Phone OTPs \u2192"; }
     }
@@ -721,15 +740,13 @@ window.handleRegStep2Verify = async function () {
     const challengeId = window._REG_CHALLENGE_ID;
     const eCode = (document.getElementById("reg-email-otp")?.value || "").trim();
     const pCode = (document.getElementById("reg-phone-otp")?.value || "EMAIL_ONLY").trim() || "EMAIL_ONLY";
-    const msgEl = document.getElementById("dash-msg");
 
-    if (msgEl) { msgEl.textContent = ""; msgEl.className = "text-xs text-rose-400 font-medium"; }
     if (!challengeId) {
-      if (msgEl) msgEl.textContent = "OTP session missing — please click Fresh Registration and request a new OTP.";
+      showRegFeedback("OTP session missing — please request a new OTP.", true);
       return;
     }
     if (!eCode || eCode.length < 4) {
-      if (msgEl) msgEl.textContent = "Please enter the 6-digit Email OTP from your inbox.";
+      showRegFeedback("Please enter the 6-digit Email OTP sent to your inbox.", true);
       return;
     }
 
@@ -769,7 +786,8 @@ window.handleRegStep2Verify = async function () {
       if (gate) gate.classList.add("hidden");
       if (typeof window.renderActiveTab === "function") window.renderActiveTab();
     } catch (err) {
-      if (msgEl) msgEl.textContent = err.message || "Email OTP verification failed.";
+      const dashMsg = document.getElementById("dash-msg");
+      if (dashMsg) dashMsg.textContent = err.message || "OTP verification failed.";
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = "Step 2: Verify Both OTPs & Enter Free Demo \u2192"; }
     }
