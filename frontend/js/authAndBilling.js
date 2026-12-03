@@ -605,7 +605,7 @@ window.handleRegStep1 = async function () {
   if (emailEl && emailEl.value.trim()) {
     window._PENDING_REG_EMAIL = emailEl.value.trim().toLowerCase();
   }
-  return _origHandleRegStep1.apply(this, arguments);
+  return (typeof _origHandleRegStep1 === 'function' ? _origHandleRegStep1.apply(this, arguments) : null);
 };
 
 window.handleRegStep2Verify = async function () {
