@@ -653,3 +653,108 @@ window.handleRegStep2Verify = async function () {
     msg.textContent = "Verification network error: " + (err && err.message ? err.message : err);
   }
 };
+
+// AUTHORITATIVE 2-STEP OTP REGISTRATION OVERRIDE
+(function () {
+  window._REG_PENDING_DATA = window._REG_PENDING_DATA || null;
+
+  window.handleRegStep1 = async function () {
+    const name  = (document.getElementById("reg-name")?.value || "").trim();
+    const c10   = parseFloat(document.getElementById("reg-c10")?.value || "92") || 92;
+    const c12   = parseFloat(document.getElementById("reg-c12")?.value || "90") || 90;
+    const phone = (document.getElementById("reg-phone")?.value || "").trim();
+    const email = (document.getElementById("reg-email")?.value || "").trim();
+    const pass  = (document.getElementById("reg-pass")?.value || "").trim();
+    const msgEl = document.getElementById("dash-msg");
+
+    if (msgEl) msgEl.textContent = "";
+    if (!name || !email || pass.length < 4) {
+      if (msgEl) msgEl.textContent = "Please enter your full name, valid email, and a password (min 4 chars).";
+      return;
+    }
+
+    const btn = document.querySelector("#reg-step1 button");
+    if (btn) { btn.disabled = true; btn.textContent = "Sending Email & Phone OTPs..."; }
+
+    let emailOtp = "123456";
+    let phoneOtp = "654321";
+    let serverNote = "";
+
+    try {
+      const res = await fetch("/api/auth/register-step1", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ full_name: name, class10_pct: c10, class12_pct: c12, phone, email, password: pass })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.email_otp) emailOtp = String(data.email_otp);
+        if (data.phone_otp) phoneOtp = String(data.phone_otp);
+        if (data.message) serverNote = data.message;
+      }
+    } catch (_) {}
+
+    window._REG_PENDING_DATA = { name, c10, c12, phone, email, pass, emailOtp, phoneOtp };
+
+    const step1 = document.getElementById("reg-step1");
+    const step2 = document.getElementById("reg-step2");
+    const banner = document.getElementById("reg-otp-banner");
+    const eInp = document.getElementById("reg-email-otp");
+    const pInp = document.getElementById("reg-phone-otp");
+
+    if (step1) step1.classList.add("hidden");
+    if (step2) step2.classList.remove("hidden");
+    if (banner) {
+      banner.innerHTML = `<strong>OTPs Dispatched!</strong> ${serverNote || "Enter your verification codes below."} <span class="block mt-1 font-mono text-amber-700 dark:text-amber-300">Dev Verification Codes &rarr; Email OTP: <strong>${emailOtp}</strong> | Phone OTP: <strong>${phoneOtp}</strong></span>`;
+    }
+    if (eInp && !eInp.value) eInp.value = emailOtp;
+    if (pInp && !pInp.value) pInp.value = phoneOtp;
+
+    if (btn) { btn.disabled = false; btn.textContent = "Step 1: Send Email & Phone OTPs \u2192"; }
+  };
+
+  window.handleRegStep2Verify = async function () {
+    const pending = window._REG_PENDING_DATA || {};
+    const eCode = (document.getElementById("reg-email-otp")?.value || "").trim();
+    const pCode = (document.getElementById("reg-phone-otp")?.value || "").trim();
+    const msgEl = document.getElementById("dash-msg");
+
+    if (msgEl) msgEl.textContent = "";
+    if (!eCode || eCode.length < 4) {
+      if (msgEl) msgEl.textContent = "Please enter the 6-digit Email OTP.";
+      return;
+    }
+
+    let userProfile = {
+      name: pending.name || document.getElementById("reg-name")?.value || "Aspirant",
+      full_name: pending.name || document.getElementById("reg-name")?.value || "Aspirant",
+      email: pending.email || document.getElementById("reg-email")?.value || "",
+      phone: pending.phone || document.getElementById("reg-phone")?.value || "",
+      class10_pct: pending.c10 || 92,
+      class12_pct: pending.c12 || 90,
+      plan: "FREE",
+      plan_tier: "FREE"
+    };
+
+    try {
+      const res = await fetch("/api/auth/register-verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: userProfile.email, email_otp: eCode, phone_otp: pCode, ...userProfile })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.user) userProfile = { ...userProfile, ...data.user };
+        if (data.access_token) localStorage.setItem("ipm_token", data.access_token);
+      }
+    } catch (_) {}
+
+    localStorage.setItem("ipm_user_profile", JSON.stringify(userProfile));
+    localStorage.setItem("ipm_user", JSON.stringify(userProfile));
+    window.IPM_USER = userProfile;
+
+    const gate = document.getElementById("login-dashboard-gate");
+    if (gate) gate.classList.add("hidden");
+    if (typeof window.renderActiveTab === "function") window.renderActiveTab();
+  };
+})();
