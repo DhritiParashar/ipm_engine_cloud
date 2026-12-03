@@ -1,3 +1,109 @@
+// EXPANDED YOUNGER-READER 6-PILLAR MASTER STUDY GUIDE RENDERER (IPM & IIM UG)
+window.renderIpmExpandedSixPillars = function (ref, accentColor) {
+  if (!ref) return "";
+  const rawParas = Array.isArray(ref.overviewParagraphs) && ref.overviewParagraphs.length
+    ? ref.overviewParagraphs
+    : String(ref.overview || "").split(/\n\n+/).filter(Boolean);
+
+  const foundationStory = rawParas[0] || "This chapter builds core quantitative and analytical reasoning used across IPMAT Indore, IPMAT Rohtak, JIPMAT, IIM Bangalore UG, and CUET-UG.";
+  const extraBridge = rawParas.slice(1).join(" ") || "Instead of memorizing disconnected formulas, break every word problem into three clear stages: (1) Identify what is fixed vs. changing, (2) Choose a clean base number or ratio, and (3) Verify boundary conditions before marking your answer.";
+
+  const prereqs = Array.isArray(ref.prerequisites) ? ref.prerequisites : [];
+  const principles = Array.isArray(ref.corePrinciples) ? ref.corePrinciples : [];
+  const traps = Array.isArray(ref.conceptBridgeTraps) ? ref.conceptBridgeTraps : [];
+  const metrics = ref.examMetrics || {};
+
+  const taxonomyHtml = prereqs.length
+    ? `<div class="space-y-2 mt-2">` + prereqs.map((item, idx) => `
+        <div class="p-3 rounded-lg bg-white/95 dark:bg-slate-950/70 border border-sky-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+          <strong class="text-sky-700 dark:text-sky-300">[Sub-Topic ${idx + 1} • How to Spot &amp; Apply]:</strong> ${item}
+        </div>
+      `).join("") + `</div>`
+    : `<p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed mt-1.5">Master foundational definitions, direct ratio/algebraic setups, and multi-constraint word problems tested across Class 11–12 and IPMAT entrance papers.</p>`;
+
+  const lawsHtml = principles.length
+    ? `<div class="space-y-2 mt-2">` + principles.map((rule, i) => `
+        <div class="p-3 rounded-lg bg-white/95 dark:bg-slate-950/70 border border-violet-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+          <strong class="text-violet-700 dark:text-violet-300">Law ${i + 1} (Rule &amp; Plain-English Meaning):</strong> ${rule}
+        </div>
+      `).join("") + `</div>`
+    : `<p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed mt-1.5">Always verify domain restrictions (non-zero denominators, positive square roots, and integer constraints) before simplifying equations.</p>`;
+
+  const trapsHtml = traps.length
+    ? `<div class="space-y-2 mt-2">` + traps.map((t, i) => `
+        <div class="p-3 rounded-lg bg-white/95 dark:bg-slate-950/70 border border-rose-200 dark:border-rose-900/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+          <strong class="text-rose-700 dark:text-rose-300">Mistake #${i + 1} — ${t.pitfall}:</strong>
+          <span class="block mt-0.5 text-emerald-700 dark:text-emerald-300 font-semibold">Safe Guardrail: ${t.bridge}</span>
+        </div>
+      `).join("") + `</div>`
+    : `<div class="p-3 rounded-lg bg-white/95 dark:bg-slate-950/70 border border-rose-200 dark:border-rose-900/50 text-xs text-slate-800 dark:text-slate-200 leading-relaxed mt-2">
+        <strong class="text-rose-700 dark:text-rose-300">Common Exam Mistake — Guessing on -1 MCQs vs. Leaving SA Blank:</strong>
+        <span class="block mt-0.5 text-emerald-700 dark:text-emerald-300 font-semibold">Safe Guardrail: In IPMAT Indore Section 1 (Short Answer), wrong answers carry ZERO penalty (+4/0)—attempt 100% of SA questions! In MCQ sections (+4/-1), eliminate at least 2 options before guessing.</span>
+      </div>`;
+
+  const triageBody = `
+    <div class="space-y-1.5 mt-1.5 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+      <p><strong>1. Two-Pass Execution Rhythm:</strong> Spend the first 60% of sectional time solving direct, familiar textbook-style questions (Pass 1) to lock your sectional cutoff safely. Save multi-step word problems for Pass 2.</p>
+      <p><strong>2. Target Speed &amp; Strategy:</strong> Aim for <strong>${metrics.targetPace || "1.5 – 1.8 mins per question"}</strong> using <strong>${metrics.strategy || "Smart Base Substitution & Option Elimination"}</strong>. Never spend more than 2.5 minutes stuck on a single question.</p>
+    </div>
+  `;
+
+  const pillars = [
+    {
+      num: "01",
+      title: "Intuitive Story & First-Principles Foundation (Why This Chapter Matters)",
+      cls: "border-indigo-300 dark:border-indigo-500/30 bg-indigo-50/75 dark:bg-indigo-950/30",
+      tag: "text-indigo-700 dark:text-indigo-300",
+      body: `<p class="text-xs md:text-sm text-slate-800 dark:text-slate-200 leading-relaxed mt-2">${foundationStory}</p>`
+    },
+    {
+      num: "02",
+      title: "Deep Concept Bridge: School Textbook Method vs. Smart Exam Intuition",
+      cls: "border-emerald-300 dark:border-emerald-500/30 bg-emerald-50/75 dark:bg-emerald-950/30",
+      tag: "text-emerald-700 dark:text-emerald-300",
+      body: `<p class="text-xs md:text-sm text-slate-800 dark:text-slate-200 leading-relaxed mt-2">${extraBridge}</p>`
+    },
+    {
+      num: "03",
+      title: "Step-by-Step Sub-Topic Breakdown & Foundational Building Blocks",
+      cls: "border-sky-300 dark:border-sky-500/30 bg-sky-50/75 dark:bg-sky-950/30",
+      tag: "text-sky-700 dark:text-sky-300",
+      body: taxonomyHtml
+    },
+    {
+      num: "04",
+      title: "Annotated Theorems, Core Laws & Plain-English Meanings",
+      cls: "border-violet-300 dark:border-violet-500/30 bg-violet-50/75 dark:bg-violet-950/30",
+      tag: "text-violet-700 dark:text-violet-300",
+      body: lawsHtml
+    },
+    {
+      num: "05",
+      title: "Common Student Mistakes, Sign Traps & Guardrails",
+      cls: "border-rose-300 dark:border-rose-500/30 bg-rose-50/75 dark:bg-rose-950/30",
+      tag: "text-rose-700 dark:text-rose-300",
+      body: trapsHtml
+    },
+    {
+      num: "06",
+      title: "Exam-Day Pacing, Sectional Cutoff & Triage Playbook",
+      cls: "border-amber-300 dark:border-amber-500/30 bg-amber-50/75 dark:bg-amber-950/30",
+      tag: "text-amber-700 dark:text-amber-300",
+      body: triageBody
+    }
+  ];
+
+  return `<div class="space-y-3.5 my-2">` + pillars.map(p => `
+    <div class="p-4 rounded-xl border ${p.cls}">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[10px] font-extrabold ${p.tag}">PILLAR ${p.num}</span>
+        <span class="text-xs font-extrabold uppercase tracking-wide ${p.tag}">${p.title}</span>
+      </div>
+      ${p.body}
+    </div>
+  `).join("") + `</div>`;
+};
+
 window.IPM_STATE = {
   activeModeId: "ALL_IIM_MASTER",
   activeTab: "tab1",
