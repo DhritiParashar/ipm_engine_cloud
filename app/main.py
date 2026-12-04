@@ -1,3 +1,16 @@
+# UNIFIED_NEON_ENV_BOOTSTRAP
+import os, pathlib
+try:
+    from dotenv import load_dotenv
+    load_dotenv(pathlib.Path(__file__).resolve().parents[1] / '.env', override=False)
+except Exception:
+    _ef = pathlib.Path(__file__).resolve().parents[1] / '.env'
+    if _ef.exists():
+        for _ln in _ef.read_text(encoding='utf-8', errors='ignore').splitlines():
+            if '=' in _ln and not _ln.strip().startswith('#'):
+                _k, _v = _ln.split('=', 1)
+                os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+
 from typing import Any, Dict, List, Optional
 import json
 import os
@@ -2077,3 +2090,32 @@ async def api_resend_otp(request: Request):
     if not cid:
         return {"ok": False, "error": "Missing challenge_id. Please submit Step 1 first."}
     return resend_otp_challenge(int(str(cid).strip()), purpose)
+
+# --- ONE-SHOT NEON USER/PHONE RESET ENDPOINT ---
+@app.post("/api/admin/purge-users-2026")
+async def _admin_purge_neon_users(secret: str = ""):
+    import os
+    from sqlalchemy import create_engine, text, inspect
+    if secret != "GOALISB_RESET_2026":
+        return {"ok": False, "error": "Invalid reset secret"}
+    db_url = (os.getenv("DATABASE_URL") or "").strip()
+    db_url = db_url.replace("postgresql+asyncpg://", "postgresql://")
+    if db_url.startswith("postgres://"):
+        db_url = "postgresql://" + db_url[len("postgres://"):]
+    if not db_url:
+        return {"ok": False, "error": "DATABASE_URL not set"}
+    eng = create_engine(db_url)
+    existing = inspect(eng).get_table_names()
+    keep_kw = ("question", "chapter", "module", "pyq", "syllabus", "ncert", "trap")
+    wipe_kw = ("user", "otp", "session", "reset", "challenge", "mock", "auth", "account", "learner", "student")
+    cleared = {}
+    with eng.begin() as conn:
+        for tbl in existing:
+            low = tbl.lower()
+            if any(k in low for k in keep_kw):
+                continue
+            if any(k in low for k in wipe_kw):
+                cnt = conn.execute(text(f'SELECT COUNT(*) FROM "{tbl}"')).scalar() or 0
+                conn.execute(text(f'TRUNCATE TABLE "{tbl}" RESTART IDENTITY CASCADE'))
+                cleared[tbl] = cnt
+    return {"ok": True, "all_tables": existing, "purged": cleared}

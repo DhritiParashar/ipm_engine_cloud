@@ -1,3 +1,22 @@
+# UNIFIED_NEON_ENV_BOOTSTRAP
+import os, pathlib
+try:
+    from dotenv import load_dotenv
+    load_dotenv(pathlib.Path(__file__).resolve().parents[1] / '.env', override=False)
+except Exception:
+    _ef = pathlib.Path(__file__).resolve().parents[1] / '.env'
+    if _ef.exists():
+        for _ln in _ef.read_text(encoding='utf-8', errors='ignore').splitlines():
+            if '=' in _ln and not _ln.strip().startswith('#'):
+                _k, _v = _ln.split('=', 1)
+                os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+
+def _require_neon_url():
+    u = (os.getenv('DATABASE_URL') or '').strip()
+    if not u:
+        raise RuntimeError('DATABASE_URL missing. Configure .env or Render Environment.')
+    return u
+
 import random
 import os
 import json
@@ -25,7 +44,7 @@ if RAW_DB_URL.startswith("postgres://"):
 
 LOCAL_SQLITE_PATH = os.path.join(os.path.dirname(__file__), "data", "ipm_databank.db")
 os.makedirs(os.path.dirname(LOCAL_SQLITE_PATH), exist_ok=True)
-DATABASE_URL = RAW_DB_URL if RAW_DB_URL else f"sqlite:///{LOCAL_SQLITE_PATH}"
+DATABASE_URL = RAW_DB_URL if RAW_DB_URL else f(_require_neon_url())
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, connect_args=connect_args, pool_pre_ping=True)

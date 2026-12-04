@@ -1327,5 +1327,160 @@
 })();
 </script>
 
+<!-- GOALISB_UNIFIED_PASS2_SYSTEM -->
+<style>
+  body.goalisb-pro-active #plan-upgrade-btn { display: none !important; }
+  header > div > div:first-child {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+  header > div > div:first-child > div:last-child {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+  }
+</style>
+<script>
+(function () {
+  if (window.__goalisbUnifiedPass2Init) return;
+  window.__goalisbUnifiedPass2Init = true;
+
+  const USER_KEYS = [
+    "ipm_user_profile", "cbse_user_profile", "gre_user_profile", "cat_user_profile",
+    "gmat_user_profile", "jee_user_profile", "neet_user_profile", "goalisb_user",
+    "student_profile", "user_profile", "goalisb_exam_prep_profile_v1", "ipm_user", "auth_user", "user"
+  ];
+  const TOKEN_KEYS = [
+    "ipm_auth_token", "ipm_token", "cbse_auth_token", "gre_auth_token", "goalisb_auth_token",
+    "goalisb_token", "auth_token", "access_token", "session_token", "token"
+  ];
+
+  function purgeAllClientSession() {
+    USER_KEYS.concat(TOKEN_KEYS, ["user_name", "user_email", "goalisb_candidate_name", "goalisb_pro_global_bundle_v1", "dual_pass_active"]).forEach(k => {
+      try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (_) {}
+    });
+    window.IPM_USER = null;
+  }
+
+  try {
+    const tok = localStorage.getItem("ipm_auth_token") || localStorage.getItem("ipm_token") || localStorage.getItem("goalisb_auth_token") || "";
+    const u = JSON.parse(localStorage.getItem("ipm_user_profile") || "null");
+    const stale = u && /^(Mahender|Dina Shah|Guest Aspirant)$/i.test((u.full_name || u.name || "").trim());
+    if (!tok || !u || !u.email || stale) {
+      purgeAllClientSession();
+    } else {
+      TOKEN_KEYS.forEach(k => localStorage.setItem(k, tok));
+    }
+  } catch (_) { purgeAllClientSession(); }
+
+  function scrubSignUpFields() {
+    ["reg-name", "reg-phone", "reg-email", "reg-pass", "reg-c10", "reg-c12"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!el.dataset.roBound) {
+        el.dataset.roBound = "1";
+        el.setAttribute("readonly", "readonly");
+        el.addEventListener("focus", function () { this.removeAttribute("readonly"); });
+      }
+      if (document.activeElement !== el && /^(Mahender|Dina Shah|Senapati Roy|\+918847015489|rakesh2950@gmail\.com)$/i.test((el.value || "").trim())) {
+        el.value = "";
+      }
+    });
+  }
+  window.addEventListener("DOMContentLoaded", () => {
+    scrubSignUpFields();
+    setTimeout(scrubSignUpFields, 250);
+    setTimeout(scrubSignUpFields, 900);
+  });
+
+  function performUnifiedLogout(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    purgeAllClientSession();
+    window.location.replace(window.location.pathname + "?signed_out=" + Date.now());
+  }
+  window.triggerGoalisbLogout = performUnifiedLogout;
+  window.handlePostgradLogout = performUnifiedLogout;
+  window.logoutStudent = performUnifiedLogout;
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest("button, a") : null;
+    if (!btn) return;
+    const lbl = (btn.textContent || "").replace(/\s+/g, " ").trim();
+    if (/^(Exit\s*\/\s*Logout|Logout\s*\/\s*Exit|Logout|Exit)$/i.test(lbl)) {
+      performUnifiedLogout(e);
+    }
+  }, true);
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function (input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const resp = await origFetch.apply(this, arguments);
+    if (resp.ok && (url.includes("/api/auth/login") || url.includes("/api/auth/register-otp/verify") || url.includes("/api/billing/redeem-voucher"))) {
+      try {
+        const data = await resp.clone().json();
+        if (data && data.ok !== false && (data.user || data.token || data.email)) {
+          const u = data.user || data;
+          const name = (u.full_name || u.name || (u.email || "").split("@")[0] || "Student").trim();
+          const uObj = Object.assign({ plan_tier: "FREE" }, u, { name, full_name: name });
+          const tok = data.token || data.access_token || data.session_token || ("tok_" + Date.now());
+          USER_KEYS.forEach(k => localStorage.setItem(k, JSON.stringify(uObj)));
+          TOKEN_KEYS.forEach(k => localStorage.setItem(k, tok));
+          localStorage.setItem("user_name", name);
+          localStorage.setItem("goalisb_candidate_name", name);
+          window.IPM_USER = uObj;
+          if (window.location.search.includes("signed_out")) {
+            window.history.replaceState({}, "", window.location.pathname);
+          }
+        }
+      } catch (_) {}
+    }
+    return resp;
+  };
+
+  function syncUnifiedHeader() {
+    const hdr = document.querySelector("header");
+    if (!hdr) return;
+    let u = null;
+    try { u = JSON.parse(localStorage.getItem("ipm_user_profile") || "null"); } catch (_) {}
+    const displayName = (u && (u.full_name || u.name)) || localStorage.getItem("user_name") || "";
+    const isPro = Boolean(u && String(u.plan_tier || "").toUpperCase().startsWith("PRO")) || localStorage.getItem("user_tier") === "paid";
+
+    const topRow = hdr.querySelector("div > div:first-child");
+    const actionBox = (topRow && topRow.children.length >= 2) ? topRow.children[topRow.children.length - 1] : null;
+    if (!actionBox || !displayName) return;
+
+    actionBox.querySelectorAll("button, span, div").forEach(el => {
+      if (el.children.length === 0 && /Mahender|Dina Shah|Guest Aspirant/i.test(el.textContent || "")) {
+        el.textContent = el.textContent.replace(/Mahender|Dina Shah|Guest Aspirant/gi, displayName);
+      }
+    });
+
+    const exits = Array.from(actionBox.querySelectorAll("button, a")).filter(el => /Exit\s*\/\s*Logout|Logout/i.test((el.textContent || "").trim()));
+    if (exits.length > 1) exits.slice(1).forEach(x => x.remove());
+    if (exits.length === 0) {
+      const exitBtn = document.createElement("button");
+      exitBtn.type = "button";
+      exitBtn.textContent = "Exit / Logout";
+      exitBtn.style.cssText = "padding:6px 13px;border-radius:9999px;background:#e11d48;color:#ffffff;font-size:12px;font-weight:800;border:none;cursor:pointer;white-space:nowrap;";
+      exitBtn.onclick = performUnifiedLogout;
+      actionBox.appendChild(exitBtn);
+    }
+
+    if (isPro) {
+      document.body.classList.add("goalisb-pro-active");
+    } else {
+      document.body.classList.remove("goalisb-pro-active");
+    }
+  }
+
+  setInterval(syncUnifiedHeader, 1000);
+  window.addEventListener("DOMContentLoaded", syncUnifiedHeader);
+})();
+</script>
 </body>
 </html>
