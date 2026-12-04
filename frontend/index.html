@@ -1531,18 +1531,41 @@
 <!-- GOALISB_TELEMETRY_PING -->
 <script>
 (function() {
-  setInterval(function() {
+  let cachedEmail = "";
+  async function resolveEmail() {
+    if (cachedEmail) return cachedEmail;
+    const keys = ["ipm_user_profile","gre_user_profile","cbse_user_profile","cat_user_profile","gmat_user_profile","jee_user_profile","neet_user_profile","goalisb_user"];
+    for (const k of keys) {
+      try {
+        const obj = JSON.parse(localStorage.getItem(k) || "null");
+        if (obj && obj.email) { cachedEmail = obj.email; return cachedEmail; }
+      } catch (_) {}
+    }
+    const tok = localStorage.getItem("ipm_auth_token") || localStorage.getItem("goalisb_auth_token") || localStorage.getItem("goalisb_token") || "";
+    if (tok && !tok.startsWith("tok_")) {
+      try {
+        const r = await fetch("/api/auth/me?token=" + encodeURIComponent(tok));
+        const d = await r.json();
+        if (d && d.ok && d.user && d.user.email) { cachedEmail = d.user.email; return cachedEmail; }
+      } catch (_) {}
+    }
+    return "";
+  }
+
+  async function sendBeat(secs) {
     if (document.hidden) return;
-    try {
-      const u = JSON.parse(localStorage.getItem("ipm_user_profile") || localStorage.getItem("goalisb_user") || "null");
-      if (!u || !u.email) return;
-      fetch("/api/telemetry/heartbeat", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ email: u.email, portal: "IPM", seconds: 60 })
-      }).catch(() => {});
-    } catch (_) {}
-  }, 60000);
+    const email = await resolveEmail();
+    if (!email) return;
+    fetch("/api/telemetry/heartbeat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ email: email, portal: "IPM", seconds: secs })
+    }).catch(() => {});
+  }
+
+  // Fire immediately 3 seconds after load, then every 60 seconds
+  setTimeout(() => sendBeat(15), 3000);
+  setInterval(() => sendBeat(60), 60000);
 })();
 </script>
 </body>
