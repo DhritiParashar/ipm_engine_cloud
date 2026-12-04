@@ -1,3 +1,13 @@
+# NON_BLOCKING_RENDER_STARTUP_HELPER
+import threading as _thr
+def _run_seed_bg(fn, *args, **kwargs):
+    def _worker():
+        try:
+            fn(*args, **kwargs)
+        except Exception as _e:
+            print(f"[BG_SEED_WARN] {getattr(fn, '__name__', 'seed')}: {_e}")
+    _thr.Thread(target=_worker, daemon=True).start()
+
 # UNIFIED_NEON_ENV_BOOTSTRAP
 import os, pathlib
 try:
@@ -1053,7 +1063,7 @@ def api_generate_mock(req: MockGenReq):
     try:
         qs = generate_stratified_mock(req.exam_mode, req.paper_type, req.include_ncert, req.exclude_codes)
         if not qs:
-            seed_initial_databank()
+            _run_seed_bg(seed_initial_databank)
             qs = generate_stratified_mock(req.exam_mode, req.paper_type, req.include_ncert, req.exclude_codes)
         return {"count": len(qs), "questions": qs, "db": db_backend_info()}
     except Exception as e:
