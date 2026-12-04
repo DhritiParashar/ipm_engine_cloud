@@ -1427,7 +1427,7 @@
           const u = data.user || data;
           const name = (u.full_name || u.name || (u.email || "").split("@")[0] || "Student").trim();
           const uObj = Object.assign({ plan_tier: "FREE" }, u, { name, full_name: name });
-          const tok = data.token || data.access_token || data.session_token || ("tok_" + Date.now());
+          const tok = data.token || data.access_token || data.session_token || ""; if (!tok) return resp;
           USER_KEYS.forEach(k => localStorage.setItem(k, JSON.stringify(uObj)));
           TOKEN_KEYS.forEach(k => localStorage.setItem(k, tok));
           localStorage.setItem("user_name", name);
@@ -1482,5 +1482,51 @@
   window.addEventListener("DOMContentLoaded", syncUnifiedHeader);
 })();
 </script>
+
+<!-- GOALISB_STRICT_NEON_SESSION_GUARD -->
+<script>
+(function () {
+  if (window.__goalisbStrictNeonGuard) return;
+  window.__goalisbStrictNeonGuard = true;
+
+  // 1. Force CBSE & all portals to open the unified Neon OTP Gate instead of legacy modals
+  window.showLoginModal = function () {
+    if (typeof window.openAuthModal === "function") {
+      window.openAuthModal("login");
+    }
+  };
+  window.showUpgradeModal = function (msg) {
+    if (typeof window.openPaymentModal === "function") {
+      window.openPaymentModal(msg || "Upgrade to Pro Learner");
+    }
+  };
+
+  // 2. Verify any stored token directly against Neon PostgreSQL (/api/auth/me) on page load
+  async function verifyNeonSessionOnLoad() {
+    const tok = localStorage.getItem("ipm_auth_token") || localStorage.getItem("goalisb_auth_token") || "";
+    const gate = document.getElementById("login-dashboard-gate");
+    if (!tok || tok.startsWith("tok_")) {
+      // Reject synthetic client-only tokens; require real Neon DB session token
+      ["ipm_user_profile", "cbse_user_profile", "gre_user_profile", "goalisb_user", "ipm_auth_token", "goalisb_auth_token", "goalisb_token", "user_name"].forEach(k => {
+        try { localStorage.removeItem(k); } catch (_) {}
+      });
+      if (gate) gate.classList.remove("hidden");
+      return;
+    }
+    try {
+      const res = await fetch("/api/auth/me?token=" + encodeURIComponent(tok));
+      const data = await res.json();
+      if (!data || !data.ok || !data.user) {
+        ["ipm_user_profile", "cbse_user_profile", "gre_user_profile", "goalisb_user", "ipm_auth_token", "goalisb_auth_token", "goalisb_token", "user_name"].forEach(k => {
+          try { localStorage.removeItem(k); } catch (_) {}
+        });
+        if (gate) gate.classList.remove("hidden");
+      }
+    } catch (_) {}
+  }
+  window.addEventListener("DOMContentLoaded", verifyNeonSessionOnLoad);
+})();
+</script>
+
 </body>
 </html>
