@@ -2129,3 +2129,45 @@ async def _admin_purge_neon_users(secret: str = ""):
                 conn.execute(text(f'TRUNCATE TABLE "{tbl}" RESTART IDENTITY CASCADE'))
                 cleared[tbl] = cnt
     return {"ok": True, "all_tables": existing, "purged": cleared}
+
+# GOALISB_PORTAL_TELEMETRY_HEARTBEAT
+from fastapi import Request as _TeleReq
+from sqlalchemy import create_engine as _t_eng, text as _t_txt
+
+_TELE_URL = (os.getenv("DATABASE_URL") or "").strip().replace("postgres://", "postgresql://", 1)
+if _TELE_URL.startswith("postgresql://"):
+    try:
+        import psycopg2
+        _TELE_URL = _TELE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
+    except ImportError:
+        _TELE_URL = _TELE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
+_tele_engine = _t_eng(_TELE_URL, pool_pre_ping=True) if _TELE_URL else None
+
+@app.post("/api/telemetry/heartbeat")
+async def _telemetry_heartbeat(request: _TeleReq):
+    if not _tele_engine:
+        return {"ok": False}
+    try:
+        body = await request.json()
+        email = (body.get("email") or "").strip().lower()
+        portal = (body.get("portal") or "UNKNOWN").strip().upper()
+        secs = min(300, max(10, int(body.get("seconds", 60))))
+        if not email:
+            return {"ok": False}
+        with _tele_engine.begin() as conn:
+            conn.execute(_t_txt("""
+                CREATE TABLE IF NOT EXISTS ipm_portal_telemetry (
+                    id SERIAL PRIMARY KEY,
+                    email VARCHAR(180) NOT NULL,
+                    portal VARCHAR(32) NOT NULL,
+                    active_seconds INTEGER DEFAULT 60,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """))
+            conn.execute(
+                _t_txt("INSERT INTO ipm_portal_telemetry (email, portal, active_seconds) VALUES (:e, :p, :s)"),
+                {"e": email, "p": portal, "s": secs}
+            )
+        return {"ok": True}
+    except Exception:
+        return {"ok": False}

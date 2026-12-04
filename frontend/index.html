@@ -1528,5 +1528,22 @@
 })();
 </script>
 
+<!-- GOALISB_TELEMETRY_PING -->
+<script>
+(function() {
+  setInterval(function() {
+    if (document.hidden) return;
+    try {
+      const u = JSON.parse(localStorage.getItem("ipm_user_profile") || localStorage.getItem("goalisb_user") || "null");
+      if (!u || !u.email) return;
+      fetch("/api/telemetry/heartbeat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ email: u.email, portal: "IPM", seconds: 60 })
+      }).catch(() => {});
+    } catch (_) {}
+  }, 60000);
+})();
+</script>
 </body>
 </html>
