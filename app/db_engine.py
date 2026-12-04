@@ -1,3 +1,19 @@
+# NEON_ONLY_SAFE_GUARD
+import os, pathlib
+def _require_neon_url():
+    u = (os.getenv('DATABASE_URL') or '').strip()
+    if not u:
+        _ef = pathlib.Path(__file__).resolve().parents[1] / '.env'
+        if _ef.exists():
+            for _ln in _ef.read_text(encoding='utf-8', errors='ignore').splitlines():
+                if _ln.strip().startswith('DATABASE_URL='):
+                    u = _ln.split('=', 1)[1].strip().strip('"').strip("'")
+                    os.environ['DATABASE_URL'] = u
+                    break
+    if not u:
+        raise RuntimeError('DATABASE_URL missing. Configure .env or Render Environment.')
+    return u
+
 # UNIFIED_NEON_ENV_BOOTSTRAP
 import os, pathlib
 try:
@@ -10,12 +26,6 @@ except Exception:
             if '=' in _ln and not _ln.strip().startswith('#'):
                 _k, _v = _ln.split('=', 1)
                 os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
-
-def _require_neon_url():
-    u = (os.getenv('DATABASE_URL') or '').strip()
-    if not u:
-        raise RuntimeError('DATABASE_URL missing. Configure .env or Render Environment.')
-    return u
 
 import random
 import os
