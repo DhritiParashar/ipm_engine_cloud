@@ -5,7 +5,7 @@ def _run_seed_bg(fn, *args, **kwargs):
         try:
             fn(*args, **kwargs)
         except Exception as _e:
-            print(f"[BG_SEED_WARN] {getattr(fn, '__name__', 'seed')}: {_e}")
+            print(f'[BG_SEED_WARN] {getattr(fn, "__name__", "seed")}: {_e}')
     _thr.Thread(target=_worker, daemon=True).start()
 
 # UNIFIED_NEON_ENV_BOOTSTRAP
@@ -688,8 +688,8 @@ from app.db_engine import (
 )
 from app.import_ncert_bank import import_from_previous_projects
 
-seed_initial_databank()
-import_from_previous_projects()
+_run_seed_bg(seed_initial_databank)
+_run_seed_bg(import_from_previous_projects)
 
 class EvaluationRequest(BaseModel):
     track: str
@@ -2067,11 +2067,11 @@ def api_get_pyq(exam: str = "ALL", year: str = "ALL"):
     from app.db_engine import get_pyq_questions_from_db, seed_full_pyq_archive_to_postgres, seed_rich_pyq_expansion, seed_batch1_new_iim_ug_pyqs, seed_batch2_flagship_papers, seed_batch3_cuet_and_indore_archive, db_backend_info
     items = get_pyq_questions_from_db("ALL", "ALL")
     if len(items) < 100:
-        seed_full_pyq_archive_to_postgres()
-        seed_rich_pyq_expansion()
-        seed_batch1_new_iim_ug_pyqs()
-        seed_batch2_flagship_papers()
-        seed_batch3_cuet_and_indore_archive()
+        _run_seed_bg(seed_full_pyq_archive_to_postgres)
+        _run_seed_bg(seed_rich_pyq_expansion)
+        _run_seed_bg(seed_batch1_new_iim_ug_pyqs)
+        _run_seed_bg(seed_batch2_flagship_papers)
+        _run_seed_bg(seed_batch3_cuet_and_indore_archive)
         items = get_pyq_questions_from_db("ALL", "ALL")
     return {"count": len(items), "questions": items, "db": db_backend_info()}
 
