@@ -477,18 +477,18 @@
       return `
         <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px;">
           <div style="font-weight:700;color:#1e293b;">Q${idx + 1}. [${q.section || "IPM"}] ${q.prompt}</div>
-          <div style="margin-top:6px;font-size:13px;"><strong>Your Response:</strong> ${uLabel} &nbsp;|&nbsp; <strong style="color:#047857;">Official Answer:</strong> ${cLabel}</div>
+          <div style="margin-top:6px;font-size:13px;"><strong>Your Response:</strong> ${uLabel} &nbsp;|&nbsp; <strong style="color:#047857;">Correct Answer:</strong> ${cLabel}</div>
           <div style="margin-top:4px;font-size:12px;color:#334155;"><strong>Solution:</strong> ${q.explanation || ""}</div>
         </div>
       `;
     }).join("");
 
     const docHtml = `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>${serial} - GOALisB Official Scorecard</title></head>
+<html><head><meta charset="utf-8"><title>${serial} - GOALisB IPM Diagnostic Score Report</title></head>
 <body style="font-family:system-ui,-apple-system,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#0f172a;">
   <div style="border-bottom:2px solid #4f46e5;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
     <div>
-      <div style="font-size:11px;font-weight:800;color:#4f46e5;text-transform:uppercase;">GOALisB IIM UG &amp; IPM Master Engine &bull; Official Diagnostic Dossier</div>
+      <div style="font-size:11px;font-weight:800;color:#4f46e5;text-transform:uppercase;">GOALisB IPMAT &amp; UG Management Studio &bull; Diagnostic Score Report</div>
       <h1 style="margin:4px 0;font-size:20px;">${title}</h1>
       <div style="font-size:12px;color:#475569;">Candidate: <strong>${studentName}</strong> &bull; Serial ID: <strong>${serial}</strong> &bull; Date: ${(rec && rec.date) || new Date().toLocaleDateString()}</div>
     </div>
@@ -827,7 +827,7 @@
                       <span class="${isRight ? "text-emerald-400" : attempted ? "text-rose-400" : "text-slate-400"}">${isRight ? "+4 Correct" : attempted ? (hasOpts ? "-1 Incorrect" : "0 SA Incorrect") : "0 Skipped"}</span>
                     </div>
                     <p class="text-slate-100 text-sm whitespace-pre-line">${q.prompt}</p>
-                    <div class="pt-1 text-slate-300"><strong>Your Response:</strong> ${uDisp} &nbsp;|&nbsp; <strong class="text-emerald-300">Official Answer:</strong> ${cDisp}</div>
+                    <div class="pt-1 text-slate-300"><strong>Your Response:</strong> ${uDisp} &nbsp;|&nbsp; <strong class="text-emerald-300">Correct Answer:</strong> ${cDisp}</div>
                     <div class="text-slate-300"><strong>Step-by-Step Solution:</strong> ${q.explanation}</div>
                   </div>
                 `;
