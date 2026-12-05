@@ -141,8 +141,8 @@
       const d = await r.json();
       rawPool = Array.isArray(d) ? d : (d.questions || d.items || []);
     } catch (_) {}
-    if (!rawPool.length && Array.isArray(window.IPM_PYQ_BANK)) rawPool = window.IPM_PYQ_BANK;
-    if (!rawPool.length && Array.isArray(window.QUESTION_BANK)) rawPool = window.QUESTION_BANK;
+    if (Array.isArray(window.IPM_PYQ_BANK)) rawPool = rawPool.concat(window.IPM_PYQ_BANK);
+    if (Array.isArray(window.QUESTION_BANK)) rawPool = rawPool.concat(window.QUESTION_BANK);
 
     const normalized = rawPool.map((q, idx) => {
       const prompt = cleanText(q.prompt || q.question || q.q || `Quantitative & Analytical Reasoning Item #${idx + 1}`);
@@ -155,8 +155,8 @@
       }
       const rawSec = `${q.section || ""} ${q.topic || ""} ${prompt}`.toLowerCase();
       let sec = "QUANT_CORE";
-      if (/\b(idiom|synonym|antonym|vocabulary|word pair|sentence|grammatically|passage|reading comprehension|critical reasoning|inference|shrouded|biographer|economist|far from being|because empirical|novel\'s\s+plot|laissez-faire|regulatory framework|algorithmic underwriting|longitudinal trials|sympathetic readers)\b/i.test(rawSec)) sec = "VARC";
-      else if (/\b(dilr|caselet|round-robin|scheduling|arrangement|venn|data table|bar graph|pie chart|market share)\b/i.test(rawSec)) sec = "DILR";
+      if (/\b(varc|idiom|synonym|antonym|vocabulary|word pair|sentence|grammatically|passage|reading comprehension|critical reasoning|inference|shrouded|biographer|economist|far from being|because empirical|novel's\s+plot|laissez-faire|regulatory framework|algorithmic underwriting|longitudinal trials|sympathetic readers|early models assumed|predictive processing|bona fide|latin phrase|semantic twin)\b/i.test(rawSec)) sec = "VARC";
+      else if (/\b(dilr|data interpretation|logical reasoning|caselet|round-robin|scheduling|arrangement|venn|data table|bar graph|pie chart|grid data|box-plot|chart summary|certain code|coding-decoding|blood relation|direction sense|seating|puzzle)\b/i.test(rawSec)) sec = "DILR";
       return {
         id: q.q_code || q.id || `IPM-${idx + 1}`,
         section: sec,
