@@ -375,13 +375,36 @@
   };
 
   function syncTopProfileTelemetry() {
+    // 1. Remove any 7-Engine Cloud Suite switcher bar if rendered by an older module
+    document.querySelectorAll("div, nav, header").forEach(el => {
+      if (el.children.length > 0 && el.children.length < 15 && /7-Engine Cloud Suite:/i.test(el.textContent || "") && (el.textContent || "").length < 350) {
+        el.remove();
+      }
+    });
+
+    // 2. Enforce clean single-line horizontal header matching CAT/GRE
+    const titleEl = Array.from(document.querySelectorAll("h1, div, span")).find(el =>
+      el.children.length === 0 && /^GOALisB IPMAT & UG Management Studio$/i.test((el.textContent || "").trim())
+    );
+    if (titleEl) {
+      titleEl.style.whiteSpace = "nowrap";
+      titleEl.style.fontSize = "17px";
+      const badge = titleEl.parentElement && titleEl.parentElement.querySelector("span");
+      if (badge && /9 UG Tracks/i.test(badge.textContent || "")) {
+        badge.style.whiteSpace = "nowrap";
+        badge.textContent = "9 UG Tracks • CUET-UG";
+      }
+    }
+
+    // 3. Deduplicate profile pill cleanly (once)
     const hist = getHistory();
     const latest = hist[0];
-    const pill = Array.from(document.querySelectorAll("button,div,span")).find(el =>
-      el.children.length <= 2 && /Senapati Roy/i.test(el.textContent || "") && (el.textContent || "").length < 90
+    const pill = Array.from(document.querySelectorAll("button, div")).find(el =>
+      el.children.length <= 3 && /Senapati Roy/i.test(el.textContent || "") && (el.textContent || "").length < 130
     );
     if (pill && latest) {
-      pill.innerHTML = `<span class="font-bold text-slate-800">👤 Senapati Roy</span> <span class="text-slate-300 mx-1">|</span> <span class="text-indigo-700 font-extrabold">Mocks: ${hist.length} &bull; Latest: ${latest.score}/${latest.maxMarks}</span>`;
+      pill.style.whiteSpace = "nowrap";
+      pill.innerHTML = `<span class="font-bold text-slate-800">&#128100; Senapati Roy</span> <span class="text-slate-300 mx-1.5">|</span> <span class="text-indigo-700 font-extrabold">Mocks: ${hist.length} &bull; Latest: ${latest.score}/${latest.maxMarks}</span>`;
     }
   }
 
@@ -516,4 +539,5 @@
       setTimeout(() => window.renderIpmProctoredTab4(), 20);
     }
   }, true);
+  setTimeout(syncTopProfileTelemetry, 80);
 })();
