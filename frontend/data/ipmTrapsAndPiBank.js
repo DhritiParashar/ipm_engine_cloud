@@ -74,7 +74,7 @@ window.IPM_TAGGED_PI_PROMPTS = [
   {
     id: "pi_indore",
     exams: ["ALL_IIM_MASTER", "IPMAT_INDORE_RANCHI"],
-    campus: "IIM Indore & IIM Ranchi (5-Yr IPM)",
+    campus: "IIM Indore & GOALisB Ranchi 5-Yr IPM Track",
     category: "Academic Rigor, Macroeconomics & Ethical Trade-offs",
     prompt: "Suppose India's retail inflation (CPI) stays at 5.8% while GDP growth moderates to 6.1%. As a member of the RBI Monetary Policy Committee, would you vote for a repo rate cut or hold rates steady? Defend your stance using both macroeconomics and Class 12 mathematics/statistics.",
     rubricHints: [
@@ -85,7 +85,7 @@ window.IPM_TAGGED_PI_PROMPTS = [
   {
     id: "pi_rohtak",
     exams: ["ALL_IIM_MASTER", "IPMAT_ROHTAK"],
-    campus: "IIM Rohtak (5-Yr IPM)",
+    campus: "GOALisB Rohtak 5-Yr IPM Track",
     category: "Extempore (1-Min Prep) & Policy Leadership",
     prompt: "Extempore / PI Topic: 'Should India mandate a minimum 1-year rural or public-sector immersion for all undergraduate management graduates before corporate placements?' Argue both sides and take a clear stand.",
     rubricHints: [

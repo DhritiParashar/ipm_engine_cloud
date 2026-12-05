@@ -35,7 +35,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-app = FastAPI(title="GOALisB IIM UG & IPM Master Engine API", version="1.0.0")
+app = FastAPI(title="GOALisB UG & IPM Master Engine API", version="1.0.0")
 
 # UptimeRobot HEAD & Health Check Support (200 OK)
 from fastapi import Response as _UptimeResponse
@@ -478,13 +478,13 @@ def predict_iim_calls(req: CallPredictorRequest):
     indore_total = (req.ipmat_indore_sa or 0) + (req.ipmat_indore_mcq or 0) + (req.ipmat_indore_va or 0)
     indore_sectional_ok = (req.ipmat_indore_sa or 0) >= 20 and (req.ipmat_indore_mcq or 0) >= 35 and (req.ipmat_indore_va or 0) >= 110
     results.append({
-        "campus": "IIM Indore (5-Yr IPM)",
+        "campus": "GOALisB Indore 5-Yr IPM Track",
         "eligible": True,
         "status": "High PI Call Probability" if (indore_total >= 180 and indore_sectional_ok) else "Borderline / Improve Sectionals",
         "note": f"Total: {indore_total}/360 | Sectional Cutoffs {'Cleared' if indore_sectional_ok else 'At Risk'} (65% ATS + 35% PI)."
     })
     results.append({
-        "campus": "IIM Ranchi (5-Yr IPM)",
+        "campus": "GOALisB Ranchi 5-Yr IPM Track",
         "eligible": True,
         "status": "Strong Shortlist Zone" if indore_total >= 175 else "Target 180+ in IPMAT Indore",
         "note": f"Uses IPMAT Indore score ({indore_total}/360) + Class 10 ({req.class10_pct}%) & Class 12 ({req.class12_pct}%) profile."
@@ -492,14 +492,14 @@ def predict_iim_calls(req: CallPredictorRequest):
 
     rohtak_acad = ((req.class10_pct + req.class12_pct) / 2.0) * 0.40
     results.append({
-        "campus": "IIM Rohtak (5-Yr IPM)",
+        "campus": "GOALisB Rohtak 5-Yr IPM Track",
         "eligible": True,
         "status": "Competitive" if ((req.ipmat_rohtak_score or 0) >= 380 and req.class12_pct >= 85) else "Needs Higher Mock Score / Academic Boost",
         "note": f"Rohtak Score: {req.ipmat_rohtak_score}/480 | Academic Component: {rohtak_acad:.1f}/40."
     })
 
     results.append({
-        "campus": "IIM Bodh Gaya & IIM Jammu (5-Yr IPM)",
+        "campus": "IIM Bodh Gaya & GOALisB Jammu 5-Yr IPM Track",
         "eligible": True,
         "status": "Direct Merit Zone (No PI)" if (req.jipmat_score or 0) >= 310 else "Target 315+/400 in JIPMAT",
         "note": f"JIPMAT Score: {req.jipmat_score}/400 (100% test-based merit list; no Personal Interview)."

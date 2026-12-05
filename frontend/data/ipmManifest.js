@@ -1,11 +1,11 @@
 /**
- * GOALisB IIM UG & IPM Master Engine — Comprehensive Manifest (2026)
+ * GOALisB UG & IPM Master Engine — Comprehensive Manifest (2026)
  * Covers all Class 12 pass-out pathways across IIM Indore, Rohtak, Ranchi,
  * Bodh Gaya, Jammu, Bangalore (B.Sc. Econ/DS & BBA DBE), Mumbai (BS), and Lucknow.
  */
 
 window.IPM_MANIFEST = {
-  brand: "GOALisB IIM UG & IPM Master Engine",
+  brand: "GOALisB UG & IPM Master Engine",
   tagline: "Unified Prep for All IIM Undergraduate & 5-Year Integrated Management Admissions",
 
   examModes: {

@@ -1,7 +1,7 @@
 window.IPM_INTERVIEW_PI = [
   {
     id: "pi_iimbg",
-    campus: "IIM Bodh Gaya (5-Yr IPM)",
+    campus: "GOALisB Bodh Gaya 5-Yr IPM Track",
     category: "Mindfulness, Social Immersion & Management DNA",
     prompt: "IIM Bodh Gaya's mission emphasizes developing 'mindful business leaders with social responsibility,' backed by its mandatory DhiSNya retreat and 8-week Rural Immersion (RISE). How do mindfulness and rural grassroots exposure make a corporate manager more effective in a profit-driven economy?",
     rubricHints: [
@@ -12,7 +12,7 @@ window.IPM_INTERVIEW_PI = [
   },
   {
     id: "pi_indore_ranchi",
-    campus: "IIM Indore & IIM Ranchi (5-Yr IPM)",
+    campus: "IIM Indore & GOALisB Ranchi 5-Yr IPM Track",
     category: "Academic Rigor & Multidisciplinary Breadth",
     prompt: "Why commit to a 5-year integrated management programme right after Class 12 instead of pursuing a specialized undergraduate degree in Economics, Engineering, or Commerce first and taking CAT later?",
     rubricHints: [

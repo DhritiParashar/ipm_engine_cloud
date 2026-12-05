@@ -6,7 +6,7 @@ window.IPM_TAGGED_PI_PROMPTS.push(
     id: "pi_ind_02",
     exams: ["ALL_IIM_MASTER", "IPMAT_INDORE_RANCHI"],
     group: "Campus Fit & Vision",
-    campus: "IIM Indore (5-Yr IPM)",
+    campus: "GOALisB Indore 5-Yr IPM Track",
     category: "Liberal Arts + Management Interdisciplinary Edge",
     prompt: "Why do you want to spend three years studying Microeconomics, Calculus, Political Science, and Sociology at IIM Indore before core MBA courses, rather than pursuing a specialized B.Com (Hons) or B.Tech degree?",
     rubricHints: [
@@ -18,7 +18,7 @@ window.IPM_TAGGED_PI_PROMPTS.push(
     id: "pi_ran_02",
     exams: ["ALL_IIM_MASTER", "IPMAT_INDORE_RANCHI"],
     group: "Campus Fit & Vision",
-    campus: "IIM Ranchi (5-Yr IPM)",
+    campus: "GOALisB Ranchi 5-Yr IPM Track",
     category: "Social Impact, Tribal Economy & Sustainable Business",
     prompt: "IIM Ranchi places strong emphasis on social sensitivity and holistic management in a resource-rich state like Jharkhand. How can a mining-and-manufacturing-led regional economy transition toward high-value green manufacturing without displacing local livelihoods?",
     rubricHints: [
@@ -56,7 +56,7 @@ window.IPM_TAGGED_PI_PROMPTS.push(
     id: "pi_roh_03",
     exams: ["ALL_IIM_MASTER", "IPMAT_ROHTAK"],
     group: "Campus Fit & Vision",
-    campus: "IIM Rohtak (5-Yr IPM)",
+    campus: "GOALisB Rohtak 5-Yr IPM Track",
     category: "Governance, Public Policy & Management",
     prompt: "IIM Rohtak offers a strong grounding in both Business Management and Public Policy/Law. If you were advising the Ministry of MSMEs, what two policy reforms would you prioritize to help Indian small businesses scale exports?",
     rubricHints: [

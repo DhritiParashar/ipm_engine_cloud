@@ -6,19 +6,19 @@ window.IPM_TAGGED_PI_PROMPTS.push(
   // =========================================================================
   {
     id: "cf_07", exams: ["ALL_IIM_MASTER", "IPMAT_INDORE_RANCHI"], group: "Campus Fit & Vision",
-    campus: "IIM Indore (5-Yr IPM)", category: "5-Year Commitment & Exit Option Analysis",
+    campus: "GOALisB Indore 5-Yr IPM Track", category: "5-Year Commitment & Exit Option Analysis",
     prompt: "At 18, committing to a 5-year integrated program locks in your undergraduate and MBA path simultaneously. Under NEP 2020, IPM offers a 3-year BA exit—under what circumstances would you take the 3-year exit versus staying for Years 4 and 5?",
     rubricHints: ["Show long-term commitment to completing the 5-year MBA while demonstrating informed awareness of NEP flexibility.", "Highlight how Years 1-3 build quantitative/social science depth that compounds during the PGP years."]
   },
   {
     id: "cf_08", exams: ["ALL_IIM_MASTER", "IPMAT_INDORE_RANCHI"], group: "Campus Fit & Vision",
-    campus: "IIM Ranchi (5-Yr IPM)", category: "Experiential Learning & Social Immersion",
+    campus: "GOALisB Ranchi 5-Yr IPM Track", category: "Experiential Learning & Social Immersion",
     prompt: "IIM Ranchi's IPM curriculum integrates a mandatory Social Immersion Project alongside liberal arts and management. What specific grassroots problem in India would you investigate during your immersion term and what metric would define project success?",
     rubricHints: ["Pick a concrete domain (SHG micro-credit, rural healthcare last-mile, or farm-gate aggregation).", "Define a measurable KPI (e.g., cost reduction %, adoption rate, or turnaround time)."]
   },
   {
     id: "cf_09", exams: ["ALL_IIM_MASTER", "IPMAT_ROHTAK"], group: "Campus Fit & Vision",
-    campus: "IIM Rohtak (5-Yr IPM)", category: "NCR Proximity & Corporate Interface",
+    campus: "GOALisB Rohtak 5-Yr IPM Track", category: "NCR Proximity & Corporate Interface",
     prompt: "How does IIM Rohtak's strategic proximity to the Delhi-NCR corporate and policy hub create distinct advantages for an undergraduate management student compared to campuses located in smaller towns?",
     rubricHints: ["Cite live industry projects, policy think-tank interactions, startup ecosystems in Gurugram/Noida, and guest faculty access.", "Balance corporate access with focused residential campus rigor."]
   },
@@ -48,13 +48,13 @@ window.IPM_TAGGED_PI_PROMPTS.push(
   },
   {
     id: "cf_14", exams: ["ALL_IIM_MASTER", "JIPMAT_BG_JAMMU"], group: "Campus Fit & Vision",
-    campus: "IIM Bodh Gaya (5-Yr IPM)", category: "Mindful Leadership & Stakeholder Capitalism",
+    campus: "GOALisB Bodh Gaya 5-Yr IPM Track", category: "Mindful Leadership & Stakeholder Capitalism",
     prompt: "Critics argue that 'mindfulness' in business education is soft and secondary to hard financial metrics. How would you defend IIM Bodh Gaya's DhiSNya mindfulness framework to a skeptical CFO?",
     rubricHints: ["Cite cognitive clarity under pressure, lower burnout/attrition, and ethical risk mitigation."]
   },
   {
     id: "cf_15", exams: ["ALL_IIM_MASTER", "JIPMAT_BG_JAMMU"], group: "Campus Fit & Vision",
-    campus: "IIM Jammu (5-Yr IPM)", category: "New-Generation IIM Agility",
+    campus: "GOALisB Jammu 5-Yr IPM Track", category: "New-Generation IIM Agility",
     prompt: "What unique opportunities and responsibilities come with joining a fast-growing third-generation IIM like IIM Jammu compared to a 60-year-old legacy institution?",
     rubricHints: ["Highlight student-driven club building, agile curriculum updates, close faculty mentorship, and entrepreneurial ownership."]
   },
