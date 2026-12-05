@@ -360,18 +360,48 @@
     renderCard();
   };
 
-  window.renderIpmProctoredTab4 = function (el) {
+  
+  window.selectIpmLogAttempt = function (idxStr) {
+    const idx = Number(idxStr) || 0;
+    const hist = getHistory();
+    if (!hist[idx]) return;
+    window.renderIpmProctoredTab4(null, idx);
+  };
+
+  window.resetIpmMockLogs = function () {
+    if (!confirm("Reset all logged IPM proctored mock attempts on this browser?")) return;
+    saveHistory([]);
+    window.renderIpmProctoredTab4(null, 0);
+  };
+
+  function syncTopProfileTelemetry() {
+    const hist = getHistory();
+    const latest = hist[0];
+    const pill = Array.from(document.querySelectorAll("button,div,span")).find(el =>
+      el.children.length <= 2 && /Senapati Roy/i.test(el.textContent || "") && (el.textContent || "").length < 90
+    );
+    if (pill && latest) {
+      pill.innerHTML = `<span class="font-bold text-slate-800">👤 Senapati Roy</span> <span class="text-slate-300 mx-1">|</span> <span class="text-indigo-700 font-extrabold">Mocks: ${hist.length} &bull; Latest: ${latest.score}/${latest.maxMarks}</span>`;
+    }
+  }
+
+  window.renderIpmProctoredTab4 = function (el, selectedIdx) {
     const target = el || document.getElementById("tab-content") || document.getElementById("main-workspace") || document.querySelector("main");
     if (!target) return;
 
     const track = getActiveTrack();
     const hist = getHistory();
     const modeHist = hist.filter(h => h.trackKey === track.key);
+    const activeIdx = Math.min(Math.max(0, Number(selectedIdx) || 0), Math.max(0, hist.length - 1));
+    const latest = hist[activeIdx] || modeHist[0] || hist[0];
     const serial = `IPM-${track.key}-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-#0${modeHist.length + 1}`;
-    const latest = modeHist[0];
+
+    const logOptions = hist.map((h, i) =>
+      `<option value="${i}" ${i === activeIdx ? "selected" : ""}>${h.serialId} &bull; ${h.score}/${h.maxMarks} (${h.accuracy}% Acc &bull; ${h.dateStr})</option>`
+    ).join("");
 
     target.innerHTML = `
-      <div class="space-y-4">
+      <div id="ipm-tab4-lobby-root" class="space-y-4 pt-1">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center gap-2.5">
             <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold uppercase tracking-wide">${track.badge} &bull; MODE-CORRELATED PROCTORED SIMULATION</span>
@@ -409,7 +439,7 @@
             </div>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
               <div class="text-[10px] font-extrabold uppercase text-slate-500">LOGGED MOCKS (IPM)</div>
-              <div class="text-xl font-black text-indigo-600 mt-1">${modeHist.length} Mock(s)</div>
+              <div class="text-xl font-black text-indigo-600 mt-1">${hist.length} Mock(s)</div>
             </div>
           </div>
         </div>
@@ -417,18 +447,46 @@
         <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="text-[11px] font-extrabold uppercase text-emerald-800">${latest ? `PROCTORED MOCK SAVED &bull; ${latest.serialId}` : `NO ${track.key} PROCTORED MOCKS LOGGED YET`}</div>
-            <div class="text-sm font-black text-slate-900 mt-0.5">${latest ? `Score Awarded: ${latest.score} / ${latest.maxMarks} (${latest.accuracy}% Accuracy &bull; ${latest.c}C / ${latest.w}W / ${latest.u}U)` : "Launch a full proctored simulation above to generate your A4 PDF Diagnostic Score Report and calibrate Tab 7."}</div>
+            <div class="text-base font-black text-slate-900 mt-0.5">${latest ? `Score Awarded: ${latest.score} / ${latest.maxMarks} (${latest.accuracy}% Accuracy &bull; ${latest.c}C / ${latest.w}W / ${latest.u}U)` : "Launch a full proctored simulation above to generate your A4 PDF Diagnostic Score Report and calibrate Tab 7."}</div>
+            ${latest ? `<div class="text-xs font-semibold text-slate-600 mt-1">Time Allocated: <strong>${latest.mins}m 00s</strong> &bull; Time Taken: <strong>${fmtTime(latest.timeTakenSec)}</strong> &bull; Pace: <strong>${latest.paceSec}s/Q</strong></div>` : ""}
           </div>
           <div class="flex items-center gap-2.5">
-            ${latest ? `<button type="button" onclick="window.openIpmDiagnosticPdf(0)" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-extrabold cursor-pointer">&#128196; Marksheet &amp; Script (PDF)</button>` : ""}
+            ${latest ? `<button type="button" onclick="window.openIpmDiagnosticPdf(${activeIdx})" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-extrabold cursor-pointer">&#128196; Marksheet &amp; Script (PDF)</button>` : ""}
             <button type="button" onclick="window.switchTab('tab7')"
-              class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold cursor-pointer">
               Sync Tab 7 &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-sm font-black text-slate-900">${track.badge} Diagnostic Mock Ledger (${hist.length} Logged)</div>
+            <div class="text-xs text-slate-500 mt-0.5">Synchronized with Tab 7 Campus Cutoff &amp; Target Forecaster for ${track.badge}.</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select onchange="window.selectIpmLogAttempt(this.value)"
+              class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 min-w-[230px] cursor-pointer">
+              ${hist.length ? logOptions : `<option value="0">Select Mock from Log (0)...</option>`}
+            </select>
+            <button type="button" onclick="window.resetIpmMockLogs()"
+              class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold cursor-pointer">
+              &#8634; Reset / Clear Logs
+            </button>
+            <button type="button" onclick="window.switchTab('tab7')"
+              class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-extrabold cursor-pointer">
+              Open Tab 7 Cutoff Forecaster
             </button>
           </div>
         </div>
       </div>
     `;
+
+    syncTopProfileTelemetry();
+    const rootEl = document.getElementById("ipm-tab4-lobby-root");
+    if (rootEl && rootEl.getBoundingClientRect().top < 80) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   // Intercept window.switchTab('tab4') AND button clicks so Tab 4 always renders our CAT-parity lobby
