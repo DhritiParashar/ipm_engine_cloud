@@ -155,7 +155,7 @@
       }
       const rawSec = `${q.section || ""} ${q.topic || ""} ${prompt}`.toLowerCase();
       let sec = "QUANT_CORE";
-      if (/\b(idiom|synonym|antonym|vocabulary|word pair|sentence|grammatically|passage|reading comprehension|critical reasoning|inference|shrouded|biographer|economist)\b/i.test(rawSec)) sec = "VARC";
+      if (/\b(idiom|synonym|antonym|vocabulary|word pair|sentence|grammatically|passage|reading comprehension|critical reasoning|inference|shrouded|biographer|economist|far from being|because empirical|novel\'s\s+plot|laissez-faire|regulatory framework|algorithmic underwriting|longitudinal trials|sympathetic readers)\b/i.test(rawSec)) sec = "VARC";
       else if (/\b(dilr|caselet|round-robin|scheduling|arrangement|venn|data table|bar graph|pie chart|market share)\b/i.test(rawSec)) sec = "DILR";
       return {
         id: q.q_code || q.id || `IPM-${idx + 1}`,
@@ -163,16 +163,30 @@
         qType: opts.length ? "MCQ" : "TITA",
         prompt,
         options: opts,
-        answer: cleanText(q.answer || q.correct_answer || (opts[0] || "0")),
+        answer: (function() {
+          const rawA = cleanText(q.answer ?? q.correct_answer ?? "");
+          if (/^[0-3]$/.test(rawA) && opts[Number(rawA)]) return opts[Number(rawA)];
+          if (/^[A-D]$/i.test(rawA) && opts[rawA.toUpperCase().charCodeAt(0) - 65]) return opts[rawA.toUpperCase().charCodeAt(0) - 65];
+          return rawA || (opts[0] || "0");
+        })(),
         explanation: cleanText(q.explanation || q.solution || "Apply standard quantitative/analytical elimination.")
       };
+    });
+
+
+    const seenPrompts = new Set();
+    const deduped = normalized.filter(item => {
+      const k = item.prompt.slice(0, 75).toLowerCase();
+      if (seenPrompts.has(k)) return false;
+      seenPrompts.add(k);
+      return true;
     });
 
     // Build section-ordered question list matching track quotas
     const qs = [];
     track.quotas.forEach(([secKey, count]) => {
-      let bucket = normalized.filter(x => x.section === secKey);
-      if (!bucket.length) bucket = normalized.slice();
+      let bucket = deduped.filter(x => x.section === secKey);
+      if (!bucket.length) bucket = deduped.slice();
       for (let i = 0; i < count; i++) {
         const item = bucket[i % bucket.length] || {
           id: `${secKey}-${i + 1}`,
