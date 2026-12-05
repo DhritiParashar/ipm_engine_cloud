@@ -1609,16 +1609,21 @@
 <script>
 (function() {
   let cachedEmail = "";
+  let lastTag = "";
+
   function resolvePortalTag() {
     const base = "IPM";
     if (base === "CBSE") {
-      // Detect active class badge (e.g., CLASS 10, CLASS 12) or selected class in localStorage
-      const badge = Array.from(document.querySelectorAll("header span, header div, nav span, button, select option:checked"))
-        .map(el => (el.textContent || "").trim().toUpperCase())
-        .find(t => /^CLASS\s*(9|10|11|12)$/.test(t));
-      const stored = (localStorage.getItem("cbse_selected_class") || localStorage.getItem("selectedClass") || "").toUpperCase();
-      const cls = badge || (/CLASS\s*(9|10|11|12)/.test(stored) ? stored.match(/CLASS\s*(9|10|11|12)/)[0] : "");
-      return cls ? `CBSE - ${cls}` : "CBSE";
+      const headerTxt = ((document.querySelector("header") || document.body).innerText || "").slice(0, 600).toUpperCase();
+      const stored = (
+        localStorage.getItem("cbse_selected_class") ||
+        localStorage.getItem("selectedClass") ||
+        localStorage.getItem("cbse_class") ||
+        location.search ||
+        ""
+      ).toUpperCase();
+      const m = headerTxt.match(/CLASS\s*(9|10|11|12)\b/) || stored.match(/CLASS[\s_-]*(9|10|11|12)\b/);
+      return m ? `CBSE - CLASS ${m[1]}` : "CBSE";
     }
     return base;
   }
@@ -1647,16 +1652,25 @@
     if (document.hidden) return;
     const email = await resolveEmail();
     if (!email) return;
+    const tag = resolvePortalTag();
+    lastTag = tag;
     fetch("/api/telemetry/heartbeat", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ email: email, portal: resolvePortalTag(), seconds: secs })
+      body: JSON.stringify({ email: email, portal: tag, seconds: secs })
     }).catch(() => {});
   }
 
   setTimeout(() => sendBeat(15), 2500);
   setInterval(() => sendBeat(60), 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) sendBeat(15); });
+  // Immediately re-tag if student switches between Class 9/10/11/12 inside CBSE
+  setInterval(() => {
+    if (!document.hidden && "IPM" === "CBSE") {
+      const cur = resolvePortalTag();
+      if (lastTag && cur !== lastTag) sendBeat(15);
+    }
+  }, 4000);
 })();
 </script>
 </body>
