@@ -23,7 +23,7 @@
       code: "IPM-ALL",
       shortLabel: "GOALisB All-9 Unified Simulator",
       subLabel: "Unified",
-      fullLabel: "All-9 IIMs Comprehensive Master",
+      fullLabel: "GOALisB Unified IPM & UG Master",
       campusName: "GOALisB Indore 5-Yr IPM Track",
       apiExam: "ALL",
       pyqExamFilter: "ALL",
@@ -323,7 +323,7 @@
       bannerEl.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div>
-            <span class="font-extrabold text-indigo-400">Active Campus Focus:</span>
+            <span class="font-extrabold text-indigo-400">Active Track Focus:</span>
             <span class="font-bold text-white">${spec.fullLabel}</span>
             <span class="ml-2 px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-[10px] font-bold">${spec.code}</span>
           </div>
@@ -969,8 +969,8 @@
     const fullHist = getMockHistory().filter(h => !h.isPractice).slice().reverse();
 
     const tiers = [
-      { id: "TOUGH", title: "Tough Paper (+15 Eq.)", desc: "IIM Indore / IIMB Top-100 Discriminator Weighting" },
-      { id: "STANDARD", title: "Standard IIM Paper (0 Eq.)", desc: "Balanced Multi-Tier Official Blueprint" },
+      { id: "TOUGH", title: "Tough Paper (+15 Eq.)", desc: "Indore / Bangalore Top-100 Discriminator Weighting" },
+      { id: "STANDARD", title: "Standard Pattern Paper (0 Eq.)", desc: "Balanced Multi-Tier Exam Blueprint" },
       { id: "HIGH_CUTOFF", title: "High-Cutoff Paper (-10 Eq.)", desc: "High-Speed Accuracy / Inflated Cutoff Simulation" }
     ];
 
@@ -1685,7 +1685,7 @@
               <div class="p-4 rounded-2xl bg-emerald-950/25 border border-emerald-700/40">
                 <div class="text-[10px] font-extrabold uppercase text-emerald-300">${synced ? "ACTUAL MOCK SHORTLIST READINESS" : "TARGET SIMULATION READINESS"}</div>
                 <div class="text-xl font-extrabold ${synced ? "text-emerald-400" : "text-slate-300"} mt-1">${synced ? readyCount : 0} / 10 Tracks</div>
-                <div class="text-[11px] text-emerald-200 mt-0.5">9 IIMs + CUET-UG BMS</div>
+                <div class="text-[11px] text-emerald-200 mt-0.5">9 UG Tracks + CUET-UG BMS</div>
               </div>
               <div class="p-4 rounded-2xl bg-slate-900/95 border border-slate-800">
                 <div class="text-[10px] font-extrabold uppercase text-amber-300">EXPECTED CALL TIER</div>
