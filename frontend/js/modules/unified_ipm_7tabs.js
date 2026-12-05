@@ -476,7 +476,7 @@
       const cLabel = hasOpts ? `${String.fromCharCode(65 + Number(q.answer))}. ${q.options[Number(q.answer)] || ""}` : String(q.answer);
       return `
         <div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px;">
-          <div style="font-weight:700;color:#1e293b;">Q${idx + 1}. [${q.section || "IPM"}] ${String(q.prompt || "").replace(/\[(?:GRE|GMAT|CAT|GOALisB\s*805\s*Pool)[^\]]*\]\s*/gi, "")}</div>
+          <div style="font-weight:700;color:#1e293b;">Q${idx + 1}. [${q.section || "IPM"}] ${q.prompt}</div>
           <div style="margin-top:6px;font-size:13px;"><strong>Your Response:</strong> ${uLabel} &nbsp;|&nbsp; <strong style="color:#047857;">Correct Answer:</strong> ${cLabel}</div>
           <div style="margin-top:4px;font-size:12px;color:#334155;"><strong>Solution:</strong> ${q.explanation || ""}</div>
         </div>
@@ -506,11 +506,16 @@
   ${rowsHtml ? `<h2 style="font-size:16px;margin-bottom:10px;">Question-by-Question Answer Key &amp; Solutions</h2>${rowsHtml}` : ""}
 </body></html>`;
 
-    const _pdfOut = (typeof html !== "undefined" ? html : (typeof docHtml !== "undefined" ? docHtml : ""))
-              .replace(/\[(?:GRE|GMAT|CAT|GOALisB\s*805\s*Pool|IPMAT|JIPMAT|IIM[^\]]*)[^\]]*\]\s*/gi, "")
-              .replace(/<\/body>/i, '<footer style="margin-top:24px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:10px;color:#64748b;text-align:center;">GOALisB is an independent test-preparation platform and is not affiliated with, endorsed, or approved by any IIM or NTA. All practice items and simulators are original GOALisB creations.</footer><script>window.onload=function(){window.print();};<\/script></body>');
-            const _win = window.open("", "_blank", "width=1050,height=840");
-            if (_win) { _win.document.write(_pdfOut); _win.document.close(); }
+    const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${serial}_Scorecard.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
 
   window.setIpmPaperTier = function (tier) {
     window.IPM_PAPER_TIER = tier;
@@ -821,7 +826,7 @@
                       <span class="text-indigo-300">Q${idx + 1}. ${q.section || q.exam || "IPM"} ${q.topic ? "&bull; " + q.topic : ""}</span>
                       <span class="${isRight ? "text-emerald-400" : attempted ? "text-rose-400" : "text-slate-400"}">${isRight ? "+4 Correct" : attempted ? (hasOpts ? "-1 Incorrect" : "0 SA Incorrect") : "0 Skipped"}</span>
                     </div>
-                    <p class="text-slate-100 text-sm whitespace-pre-line">${String(q.prompt || "").replace(/\[(?:GRE|GMAT|CAT|GOALisB\s*805\s*Pool)[^\]]*\]\s*/gi, "")}</p>
+                    <p class="text-slate-100 text-sm whitespace-pre-line">${q.prompt}</p>
                     <div class="pt-1 text-slate-300"><strong>Your Response:</strong> ${uDisp} &nbsp;|&nbsp; <strong class="text-emerald-300">Correct Answer:</strong> ${cDisp}</div>
                     <div class="text-slate-300"><strong>Step-by-Step Solution:</strong> ${q.explanation}</div>
                   </div>
@@ -862,7 +867,7 @@
           </div>
         </div>
         <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-6 space-y-4">
-          <p class="text-sm md:text-base text-white leading-relaxed whitespace-pre-line">${String(q.prompt || "").replace(/\[(?:GRE|GMAT|CAT|GOALisB\s*805\s*Pool)[^\]]*\]\s*/gi, "")}</p>
+          <p class="text-sm md:text-base text-white leading-relaxed whitespace-pre-line">${q.prompt}</p>
           ${hasOpts ? `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               ${q.options.map((opt, oi) => {
