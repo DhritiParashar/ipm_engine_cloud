@@ -1269,7 +1269,7 @@
     }
   };
 
-  // TAB 7: Individual 9-IIM + CUET-UG Call & Target Forecaster (Draft vs Locked Target + Sync Selector v35)
+  // TAB 7: Individual UG Campus + CUET-UG Call & Target Forecaster (Draft vs Locked Target + Sync Selector v35)
   const DEFAULT_T7_VALUES = {
     c10: 92, c12: 90, hasMath: true,
     // Indore & Ranchi (/360)
@@ -1748,7 +1748,7 @@
 
             <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 space-y-3 overflow-x-auto text-xs">
               <div class="flex items-center justify-between">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">9-IIM + CUET-UG Campus Shortlist Matrix (${synced ? `Evaluated on Mock ${synced.serialId}` : "Unverified Target Preview — Sync a Mock"})</div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">UG Campus + CUET-UG Campus Shortlist Matrix (${synced ? `Evaluated on Mock ${synced.serialId}` : "Unverified Target Preview — Sync a Mock"})</div>
                 <span class="text-[11px] text-slate-400">Highlighted: ${spec.shortLabel}</span>
               </div>
               <table class="w-full text-left border-collapse">
