@@ -1568,5 +1568,60 @@
   setInterval(() => sendBeat(60), 60000);
 })();
 </script>
+<!-- GOALISB_HEADER_NAME_HYDRATE -->
+<script>
+(function () {
+  function applyStudentName(name) {
+    if (!name) return;
+    const clean = String(name).trim();
+    if (!clean || clean === "Direct Independent Learners") return;
+
+    // 1. Update known header name IDs/classes if present
+    ["headerUserName", "userDisplayName", "studentNameBadge", "navUserName"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = clean;
+    });
+
+    // 2. Replace CBSE's "Direct Independent Learners" placeholder text node in the top bar
+    document.querySelectorAll("header span, header div, nav span, nav div").forEach(el => {
+      if (el.children.length === 0 && el.textContent.trim() === "Direct Independent Learners") {
+        el.textContent = clean;
+      }
+    });
+  }
+
+  async function hydrateProfileName() {
+    // First apply immediately from localStorage if already cached
+    for (const k of ["ipm_user_profile", "cbse_user_profile", "gre_user_profile", "cat_user_profile", "gmat_user_profile", "jee_user_profile", "neet_user_profile", "goalisb_user"]) {
+      try {
+        const obj = JSON.parse(localStorage.getItem(k) || "null");
+        if (obj && (obj.full_name || obj.name)) {
+          applyStudentName(obj.full_name || obj.name);
+          break;
+        }
+      } catch (_) {}
+    }
+
+    // Then verify & sync authoritative full_name from Neon PostgreSQL (/api/auth/me)
+    const tok = localStorage.getItem("ipm_auth_token") || localStorage.getItem("goalisb_auth_token") || localStorage.getItem("goalisb_token") || "";
+    if (!tok || tok.startsWith("tok_")) return;
+    try {
+      const r = await fetch("/api/auth/me?token=" + encodeURIComponent(tok));
+      const d = await r.json();
+      if (d && d.ok && d.user && d.user.full_name) {
+        applyStudentName(d.user.full_name);
+        try {
+          localStorage.setItem("ipm_user_profile", JSON.stringify(d.user));
+          localStorage.setItem("goalisb_user", JSON.stringify(d.user));
+        } catch (_) {}
+      }
+    } catch (_) {}
+  }
+
+  window.addEventListener("DOMContentLoaded", hydrateProfileName);
+  setTimeout(hydrateProfileName, 800);
+})();
+</script>
+
 </body>
 </html>
