@@ -33,7 +33,8 @@
 
   function cleanText(s) {
     return String(s || "")
-      .replace(/\[(?:GRE|GMAT|CAT|GOALisB\s*805\s*Pool|GMAT_FOCUS)[^\]]*\]\s*/gi, "")
+      .replace(/^\s*(?:\[[^\]]+\]\s*)+/g, "")
+      .replace(/\[(?:GRE|GMAT|CAT|IPMAT|JIPMAT|CUET-UG|IIM|NTA|OFFICIAL|GOALisB[^\]]*|GMAT_FOCUS[^\]]*)\]\s*/gi, "")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -155,8 +156,9 @@
       }
       const rawSec = `${q.section || ""} ${q.topic || ""} ${prompt}`.toLowerCase();
       let sec = "QUANT_CORE";
-      if (/\b(varc|idiom|synonym|antonym|vocabulary|word pair|sentence|grammatically|passage|reading comprehension|critical reasoning|inference|shrouded|biographer|economist|far from being|because empirical|novel's\s+plot|laissez-faire|regulatory framework|algorithmic underwriting|longitudinal trials|sympathetic readers|early models assumed|predictive processing|bona fide|latin phrase|semantic twin)\b/i.test(rawSec)) sec = "VARC";
-      else if (/\b(dilr|data interpretation|logical reasoning|caselet|round-robin|scheduling|arrangement|venn|data table|bar graph|pie chart|grid data|box-plot|chart summary|certain code|coding-decoding|blood relation|direction sense|seating|puzzle)\b/i.test(rawSec)) sec = "DILR";
+      if (/\b(automated pipelines|working together at constant rates|positive integer factors|vat contains|pure solvent|weighted am-gm|compound interest|simple interest|quadratic|polynomial|probability|matrix|determinant|vectors|orthogonal|logarithm|trigonometry|geometry|circle|triangle|remainder|divisors|cagr|sinking fund|installment|profit|discount|average speed|reservoir)\b/i.test(rawSec)) sec = "QUANT_CORE";
+      else if (/\b(varc|idiom|synonym|antonym|vocabulary|word pair|sentence|grammatically|passage|reading comprehension|critical reasoning|inference|shrouded|biographer|economist|far from being|because empirical|novel's\s+plot|laissez-faire|regulatory framework|algorithmic underwriting|longitudinal trials|sympathetic readers|early models assumed|predictive processing|bona fide|latin phrase|semantic twin|abstained|perspicacious|compiles dictionaries|boldfaced|central banks|widening arterial|nominal interest|socio-technical|structural realists|congestion pricing|urban transit)\b/i.test(rawSec)) sec = "VARC";
+      else if (/\b(dilr|data interpretation|logical reasoning|caselet|round-robin|scheduling|arrangement|venn|data table|bar graph|pie chart|grid data|box-plot|chart summary|certain code|coding-decoding|blood relation|direction sense|seating|puzzle|statements?:\s*i|both statements|market share|division a revenue|checkout conversion|two-digit number n|senior debt)\b/i.test(rawSec)) sec = "DILR";
       return {
         id: q.q_code || q.id || `IPM-${idx + 1}`,
         section: sec,
@@ -166,6 +168,7 @@
         answer: (function() {
           const rawA = cleanText(q.answer ?? q.correct_answer ?? "");
           if (/^[0-3]$/.test(rawA) && opts[Number(rawA)]) return opts[Number(rawA)];
+          if (rawA === "4" && opts[3]) return opts[3];
           if (/^[A-D]$/i.test(rawA) && opts[rawA.toUpperCase().charCodeAt(0) - 65]) return opts[rawA.toUpperCase().charCodeAt(0) - 65];
           return rawA || (opts[0] || "0");
         })(),
