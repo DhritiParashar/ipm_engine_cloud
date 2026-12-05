@@ -35,7 +35,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-app = FastAPI(title="GOALisB UG & IPM Master Engine API", version="1.0.0")
+app = FastAPI(title="GOALisB IPMAT & UG Management Studio API", version="1.0.0")
 
 # UptimeRobot HEAD & Health Check Support (200 OK)
 from fastapi import Response as _UptimeResponse

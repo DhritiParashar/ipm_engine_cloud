@@ -4,7 +4,7 @@ window.PYQ_EXAM_FILTER = "ALL";
 window.renderTab9 = function (el) {
   const allPyqs = window.IPM_PYQ_ARCHIVE || [];
   const years = ["ALL", "2026", "2025", "2024", "2023", "2022"];
-  const exams = ["ALL", "IPMAT Indore", "IPMAT Rohtak", "JIPMAT", "IIM Bangalore"];
+  const exams = ["ALL", "IPMAT Indore", "IPMAT Rohtak", "JIPMAT", "Bangalore Track"];
 
   const list = allPyqs.filter(p => {
     const yOk = window.PYQ_YEAR_FILTER === "ALL" || p.year === window.PYQ_YEAR_FILTER;

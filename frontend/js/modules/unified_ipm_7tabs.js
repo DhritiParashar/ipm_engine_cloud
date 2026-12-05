@@ -42,7 +42,7 @@
     {
       key: "INDORE",
       code: "IPM-IND",
-      shortLabel: "IIM Indore",
+      shortLabel: "Indore 5-Yr IPM",
       subLabel: "5-Yr IPM",
       fullLabel: "GOALisB Indore 5-Yr IPM Track",
       campusName: "GOALisB Indore 5-Yr IPM Track",
@@ -63,7 +63,7 @@
     {
       key: "RANCHI",
       code: "IPM-RAN",
-      shortLabel: "IIM Ranchi",
+      shortLabel: "Ranchi 5-Yr IPM",
       subLabel: "5-Yr IPM",
       fullLabel: "GOALisB Ranchi 5-Yr IPM Track",
       campusName: "GOALisB Ranchi 5-Yr IPM Track",
@@ -84,7 +84,7 @@
     {
       key: "ROHTAK",
       code: "IPM-ROH",
-      shortLabel: "IIM Rohtak",
+      shortLabel: "Rohtak 5-Yr IPM",
       subLabel: "5-Yr IPM",
       fullLabel: "GOALisB Rohtak 5-Yr IPM Track",
       campusName: "GOALisB Rohtak 5-Yr IPM Track",
@@ -105,7 +105,7 @@
     {
       key: "BODHGAYA",
       code: "IPM-BG",
-      shortLabel: "IIM Bodh Gaya",
+      shortLabel: "Bodh Gaya 5-Yr IPM",
       subLabel: "5-Yr IPM",
       fullLabel: "GOALisB Bodh Gaya 5-Yr IPM Track",
       campusName: "GOALisB Bodh Gaya 5-Yr IPM Track",
@@ -126,7 +126,7 @@
     {
       key: "JAMMU",
       code: "IPM-JAM",
-      shortLabel: "IIM Jammu",
+      shortLabel: "Jammu 5-Yr IPM",
       subLabel: "5-Yr IPM",
       fullLabel: "GOALisB Jammu 5-Yr IPM Track",
       campusName: "GOALisB Jammu 5-Yr IPM Track",
@@ -147,12 +147,12 @@
     {
       key: "BANGALORE",
       code: "IPM-IIMB",
-      shortLabel: "IIM Bangalore",
+      shortLabel: "Bangalore Track",
       subLabel: "B.Sc. / BBA",
       fullLabel: "IIM Bangalore (B.Sc. Econ/DS & BBA DBE)",
       campusName: "IIM Bangalore (B.Sc. Econ/DS & BBA DBE)",
       apiExam: "IIM",
-      pyqExamFilter: "IIM Bangalore",
+      pyqExamFilter: "Bangalore Track",
       qCount: 20,
       mins: 30,
       pattern: "60 Qs (Quant/Stats + Business DI + Verbal) | 90 Mins",
@@ -168,7 +168,7 @@
     {
       key: "MUMBAI",
       code: "IPM-IIMM",
-      shortLabel: "IIM Mumbai",
+      shortLabel: "Mumbai Track",
       subLabel: "4-Yr BS",
       fullLabel: "IIM Mumbai (4-Yr BS Digital & Supply Chain)",
       campusName: "IIM Mumbai (4-Yr BS Digital & Supply Chain)",
@@ -189,7 +189,7 @@
     {
       key: "KOZHIKODE",
       code: "IPM-IIMK",
-      shortLabel: "IIM Kozhikode",
+      shortLabel: "Kozhikode Track",
       subLabel: "4-Yr BMS",
       fullLabel: "IIM Kozhikode (4-Yr BMS Honours)",
       campusName: "IIM Kozhikode (4-Yr BMS Honours)",
@@ -210,7 +210,7 @@
     {
       key: "LUCKNOW",
       code: "IPM-IIML",
-      shortLabel: "IIM Lucknow",
+      shortLabel: "Lucknow Track",
       subLabel: "4-Yr Tech-Mgmt",
       fullLabel: "IIM Lucknow (4-Yr Tech-Mgmt UG)",
       campusName: "IIM Lucknow (4-Yr Tech-Mgmt UG)",
@@ -287,7 +287,7 @@
       if (spec.pyqExamFilter !== "ALL" && spec.pyqExamFilter !== "IPMAT Indore" && window.PYQ_YEAR_FILTER === "ARCHIVE_2019_2021") {
         window.PYQ_YEAR_FILTER = "ALL";
       }
-      if (spec.pyqExamFilter === "IIM Bangalore" && ["2022", "2023"].includes(window.PYQ_YEAR_FILTER)) {
+      if (spec.pyqExamFilter === "Bangalore Track" && ["2022", "2023"].includes(window.PYQ_YEAR_FILTER)) {
         window.PYQ_YEAR_FILTER = "ALL";
       }
       if (spec.pyqExamFilter === "IIM Mumbai & Lucknow" && ["2022", "2023", "2024"].includes(window.PYQ_YEAR_FILTER)) {

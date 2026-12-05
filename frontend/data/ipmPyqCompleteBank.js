@@ -98,25 +98,25 @@ window.IPM_PYQ_ARCHIVE = [
   // ================= IIM BANGALORE UG — BBA DBE (2024-26) & B.Sc. ECON/DS (2026) =================
   // Note: IIM Bangalore had NO undergraduate entrance exam prior to 2024.
   {
-    id: "pyq_iimb_2026_1", exam: "IIM Bangalore", year: "2026", section: "QUANT_MCQ", topic: "Calculus & Optimization (B.Sc. Econ/DS)",
+    id: "pyq_iimb_2026_1", exam: "Bangalore Track", year: "2026", section: "QUANT_MCQ", topic: "Calculus & Optimization (B.Sc. Econ/DS)",
     prompt: "[IIM Bangalore B.Sc. Econ/DS 2026 • MCQ] A firm's total cost function is C(q) = q^3 - 6q^2 + 15q + 10. At what output level q > 0 is marginal cost minimized?",
     options: ["q = 1", "q = 2", "q = 3", "q = 4"], answer: 1,
     explanation: "Marginal Cost MC(q) = dC/dq = 3q^2 - 12q + 15. Setting d(MC)/dq = 6q - 12 = 0 gives q = 2 (where d^2(MC)/dq^2 = 6 > 0, confirming minimum)."
   },
   {
-    id: "pyq_iimb_2026_2", exam: "IIM Bangalore", year: "2026", section: "DILR", topic: "Probability & Bayes Theorem (Data Science)",
+    id: "pyq_iimb_2026_2", exam: "Bangalore Track", year: "2026", section: "DILR", topic: "Probability & Bayes Theorem (Data Science)",
     prompt: "[IIM Bangalore B.Sc. Data Science 2026 • MCQ] A diagnostic test detects a defect with 95% sensitivity and 2% false-positive rate. If 1% of items are defective, what is the approximate probability an item is truly defective given a positive test?",
     options: ["19.2%", "32.4%", "48.7%", "95.0%"], answer: 1,
     explanation: "By Bayes' Rule: P(D|+) = (0.01 x 0.95) / (0.01 x 0.95 + 0.99 x 0.02) = 0.0095 / (0.0095 + 0.0198) = 0.0095 / 0.0293 ≈ 32.4%."
   },
   {
-    id: "pyq_iimb_2025_1", exam: "IIM Bangalore", year: "2025", section: "QUANT_MCQ", topic: "Statistics & Dispersion (BBA DBE)",
+    id: "pyq_iimb_2025_1", exam: "Bangalore Track", year: "2025", section: "QUANT_MCQ", topic: "Statistics & Dispersion (BBA DBE)",
     prompt: "[IIM Bangalore BBA DBE 2025 • MCQ] If every observation in a dataset with variance 16 is multiplied by -3 and then increased by 10, what is the new standard deviation?",
     options: ["4", "12", "22", "48"], answer: 1,
     explanation: "Standard deviation is unaffected by origin shift (+10) and scales by |k| = |-3| = 3. Original SD = sqrt(16) = 4 => New SD = 3 x 4 = 12."
   },
   {
-    id: "pyq_iimb_2024_1", exam: "IIM Bangalore", year: "2024", section: "VARC", topic: "Business & Digital Economy (BBA DBE Inaugural)",
+    id: "pyq_iimb_2024_1", exam: "Bangalore Track", year: "2024", section: "VARC", topic: "Business & Digital Economy (BBA DBE Inaugural)",
     prompt: "[IIM Bangalore BBA DBE 2024 • Business Awareness] Which network effect occurs when adding more sellers on an e-commerce marketplace directly increases value for buyers on the other side?",
     options: ["Direct same-side network effect", "Cross-side (indirect) network effect", "Diseconomies of scale", "Linear marginal utility"], answer: 1,
     explanation: "Two-sided digital platforms exhibit cross-side (indirect) network effects where growth on the supply side enhances utility on the demand side."

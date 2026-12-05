@@ -789,20 +789,20 @@ def seed_full_pyq_archive_to_postgres():
         ("PYQ_IIMB_2026_Q1", "IIMB_UG_ECON_DS_DBE", "QUANT_MCQ", "MCQ", "Calculus & Optimization (B.Sc. Econ/DS)",
          "[IIM Bangalore B.Sc. Econ/DS 2026 • MCQ] Total cost is C(q) = q^3 - 6q^2 + 15q + 10. At what output q > 0 is marginal cost minimized?",
          ["q = 1", "q = 2", "q = 3", "q = 4"], "1", "MC(q) = 3q^2 - 12q + 15 => d(MC)/dq = 6q - 12 = 0 => q = 2.",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2026_Q2", "IIMB_UG_ECON_DS_DBE", "DILR", "MCQ", "Bayes Theorem (B.Sc. Data Science)",
          "[IIM Bangalore B.Sc. Data Science 2026 • MCQ] A test has 95% sensitivity and 2% false-positive rate. If 1% of items are defective, what is P(Defective | Positive)?",
          ["19.2%", "32.4%", "48.7%", "95.0%"], "1", "(0.01*0.95)/(0.01*0.95 + 0.99*0.02) = 0.0095/0.0293 = 32.4%.",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2025_Q1", "IIMB_UG_ECON_DS_DBE", "QUANT_MCQ", "MCQ", "Statistics & Dispersion (BBA DBE)",
          "[IIM Bangalore BBA DBE 2025 • MCQ] If every observation in a dataset with variance 16 is multiplied by -3 and increased by 10, what is the new SD?",
          ["4", "12", "22", "48"], "1", "SD scales by |-3| = 3 and ignores +10 shift => 3 * sqrt(16) = 12.",
-         "2025", "IIM Bangalore"),
+         "2025", "Bangalore Track"),
         ("PYQ_IIMB_2024_Q1", "IIMB_UG_ECON_DS_DBE", "VARC", "MCQ", "Digital Economy & Platforms (BBA DBE)",
          "[IIM Bangalore BBA DBE 2024 • Business Awareness] Adding sellers on a two-sided marketplace increases utility for buyers due to:",
          ["Direct same-side network effect", "Cross-side (indirect) network effect", "Diseconomies of scale", "Linear marginal utility"], "1",
          "Two-sided platforms exhibit cross-side (indirect) network effects.",
-         "2024", "IIM Bangalore")
+         "2024", "Bangalore Track")
     ]
 
     with engine.begin() as conn:
@@ -861,7 +861,7 @@ with engine.begin() as conn:
     conn.execute(text("""
         UPDATE ipm_questions
         SET pyq_exam = CASE
-            WHEN q_code LIKE '%IIMB%' OR pyq_exam LIKE '%Bangalore%' OR pyq_exam LIKE '%IIMB%' THEN 'IIM Bangalore'
+            WHEN q_code LIKE '%IIMB%' OR pyq_exam LIKE '%Bangalore%' OR pyq_exam LIKE '%IIMB%' THEN 'Bangalore Track'
             WHEN q_code LIKE '%ROH%'  OR pyq_exam LIKE '%Rohtak%' THEN 'IPMAT Rohtak'
             WHEN q_code LIKE '%JIP%'  OR pyq_exam LIKE '%JIPMAT%' THEN 'JIPMAT'
             WHEN q_code LIKE '%IND%'  OR pyq_exam LIKE '%Indore%' THEN 'IPMAT Indore'
@@ -966,20 +966,20 @@ def seed_rich_pyq_expansion():
         ("PYQ_IIMB_2026_Q3", "IIMB_UG_ECON_DS_DBE", "QUANT_MCQ", "MCQ", "Microeconomics & Elasticity (B.Sc. Econ/DS)",
          "[IIM Bangalore B.Sc. Econ/DS 2026 • MCQ] If the demand curve is Q = 120 - 4P, at what price P is price elasticity of demand unitary (|e_d| = 1)?",
          ["P = 10", "P = 15", "P = 20", "P = 30"], "1", "For linear demand Q = a - bP, unitary elasticity occurs at midpoint P = a/(2b) = 120/8 = 15.",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2026_Q4", "IIMB_UG_ECON_DS_DBE", "VARC", "MCQ", "Data Interpretation & Policy Reading (B.Sc. Econ/DS)",
          "[IIM Bangalore B.Sc. Econ/DS 2026 • VARC] Why do randomized controlled trials (RCTs) solve selection bias in policy evaluation?",
          ["They increase sample size infinitely", "Random assignment balances observable and unobservable confounders across treatment and control groups", "They eliminate measurement error", "They guarantee 100% compliance"], "1",
          "Randomization ensures treatment status is statistically independent of baseline characteristics.",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2025_Q2", "IIMB_UG_ECON_DS_DBE", "DILR", "MCQ", "Unit Economics & CAC/LTV (BBA DBE)",
          "[IIM Bangalore BBA DBE 2025 • Business DI] A SaaS startup has monthly ARPU of Rs. 500, gross margin 80%, and monthly churn rate 5%. What is Customer Lifetime Value (LTV)?",
          ["Rs. 6,000", "Rs. 8,000", "Rs. 10,000", "Rs. 12,500"], "1", "LTV = (ARPU * Gross Margin) / Churn = (500 * 0.80) / 0.05 = 400 / 0.05 = Rs. 8,000.",
-         "2025", "IIM Bangalore"),
+         "2025", "Bangalore Track"),
         ("PYQ_IIMB_2024_Q2", "IIMB_UG_ECON_DS_DBE", "QUANT_MCQ", "MCQ", "Compound Growth & CAGR (BBA DBE)",
          "[IIM Bangalore BBA DBE 2024 • Quant] A digital payments platform grew GMV from Rs. 200 Cr to Rs. 338 Cr in 2 years. What was its CAGR?",
          ["25%", "28%", "30%", "34.5%"], "2", "(338 / 200)^(1/2) - 1 = (1.69)^0.5 - 1 = 1.3 - 1 = 30%.",
-         "2024", "IIM Bangalore")
+         "2024", "Bangalore Track")
     ]
 
     with engine.begin() as conn:
@@ -1154,42 +1154,42 @@ def seed_batch2_flagship_papers():
          "[IIM Bangalore B.Sc. Data Science 2026 • MCQ] What is the sum and product of the eigenvalues of the 2x2 matrix [[4, 1], [2, 3]]?",
          ["Sum = 7, Product = 10", "Sum = 7, Product = 14", "Sum = 10, Product = 7", "Sum = 5, Product = 10"], "0",
          "Sum of eigenvalues = Trace = 4 + 3 = 7. Product of eigenvalues = Determinant = (4)(3) - (1)(2) = 10.",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2026_B2_02", "IIMB_UG_ECON_DS_DBE", "QUANT_MCQ", "MCQ", "Game Theory & Nash Equilibrium (B.Sc. Econ)",
          "[IIM Bangalore B.Sc. Economics 2026 • MCQ] In a symmetric Prisoner's Dilemma where (Cooperate, Cooperate) yields (5, 5), (Defect, Cooperate) yields (8, 1), and (Defect, Defect) yields (2, 2), what is the unique pure-strategy Nash Equilibrium?",
          ["(Cooperate, Cooperate)", "(Defect, Defect)", "(Cooperate, Defect)", "No pure Nash equilibrium exists"], "1",
          "Defecting strictly dominates cooperating for both players (8 > 5 and 2 > 1), yielding (Defect, Defect).",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2026_B2_03", "IIMB_UG_ECON_DS_DBE", "DILR", "MCQ", "Hypothesis Testing & p-Values (B.Sc. DS)",
          "[IIM Bangalore B.Sc. Data Science 2026 • DILR] An A/B test on checkout conversion yields a two-sided p-value of 0.032 at significance level alpha = 0.05. Which interpretation is statistically accurate?",
          ["There is a 3.2% probability that the null hypothesis is true", "Assuming zero true effect, observing a difference at least this extreme occurs 3.2% of the time", "The new checkout increases conversion by 3.2%", "We fail to reject the null hypothesis"], "1",
          "A p-value measures P(Data at least as extreme | H0 is true), not P(H0 is true).",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2026_B2_04", "IIMB_UG_ECON_DS_DBE", "QUANT_SA", "SA_NUMERIC", "Macroeconomics & Keynesian Multiplier (B.Sc. Econ)",
          "[IIM Bangalore B.Sc. Economics 2026 • SA] In a closed economy with no taxes, Marginal Propensity to Consume (MPC) is 0.75. If autonomous investment rises by Rs. 50 Cr, by how many Rs. Cr does equilibrium GDP increase?",
          [], "200",
          "Keynesian multiplier k = 1 / (1 - MPC) = 1 / (1 - 0.75) = 4. Change in GDP = 4 * 50 = Rs. 200 Cr.",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2026_B2_05", "IIMB_UG_ECON_DS_DBE", "QUANT_MCQ", "MCQ", "Working Capital & Cash Conversion Cycle (BBA DBE)",
          "[IIM Bangalore BBA DBE 2026 • Quant] An e-commerce firm has Days Inventory Outstanding (DIO) = 35 days, Days Sales Outstanding (DSO) = 15 days, and Days Payable Outstanding (DPO) = 40 days. What is its Cash Conversion Cycle (CCC)?",
          ["10 days", "20 days", "60 days", "90 days"], "0",
          "CCC = DIO + DSO - DPO = 35 + 15 - 40 = 10 days.",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2026_B2_06", "IIMB_UG_ECON_DS_DBE", "DILR", "MCQ", "Cohort Retention & Funnel Analytics (BBA DBE)",
          "[IIM Bangalore BBA DBE 2026 • Business DI] Out of 10,000 app installs, 40% complete onboarding, 25% of onboarded users make a first order, and 30% of first-time buyers repeat within 30 days. How many users make a repeat purchase?",
          ["150", "300", "450", "600"], "1",
          "10,000 * 0.40 * 0.25 * 0.30 = 300 users.",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2026_B2_07", "IIMB_UG_ECON_DS_DBE", "VARC", "MCQ", "Macroeconomic Policy & Reading (B.Sc. Econ)",
          "[IIM Bangalore B.Sc. Economics 2026 • VARC] 'When nominal interest rates hit the effective lower bound, quantitative easing operates primarily by compressing term premiums and signaling prolonged monetary accommodation.' What is the author's main point?",
          ["Central banks lose all policy tools at zero interest rates", "Asset purchases influence long-term yields through duration extraction and expectations", "Term premiums always rise during recessions", "Fiscal policy is ineffective at the lower bound"], "1",
          "QE lowers long-term rates via portfolio balance (term premium compression) and signaling channels.",
-         "2026", "IIM Bangalore"),
+         "2026", "Bangalore Track"),
         ("PYQ_IIMB_2026_B2_08", "IIMB_UG_ECON_DS_DBE", "QUANT_MCQ", "MCQ", "Probability Distributions & Expected Value (B.Sc. DS)",
          "[IIM Bangalore B.Sc. Data Science 2026 • MCQ] A random variable X follows a Poisson distribution with mean lambda = 3. What is Var(2X + 5)?",
          ["6", "11", "12", "17"], "2",
          "For Poisson(lambda), Var(X) = lambda = 3. Var(2X + 5) = 2^2 * Var(X) = 4 * 3 = 12.",
-         "2026", "IIM Bangalore")
+         "2026", "Bangalore Track")
     ]
 
     with engine.begin() as conn:

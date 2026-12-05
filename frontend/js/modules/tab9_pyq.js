@@ -21,7 +21,7 @@ window.loadPyqFromPostgres = async function () {
 
 window.setPyqExamFilter = function (ex) {
   window.PYQ_EXAM_FILTER = ex;
-  if (ex === "IIM Bangalore" && (window.PYQ_YEAR_FILTER === "2022" || window.PYQ_YEAR_FILTER === "2023")) {
+  if (ex === "Bangalore Track" && (window.PYQ_YEAR_FILTER === "2022" || window.PYQ_YEAR_FILTER === "2023")) {
     window.PYQ_YEAR_FILTER = "ALL";
   }
   window.PYQ_LAST_QUERY_KEY = "";
@@ -45,10 +45,10 @@ window.renderTab9 = function (el) {
     window.loadPyqFromPostgres();
   }
 
-  const exams = ["ALL", "IPMAT Indore", "IPMAT Rohtak", "JIPMAT", "IIM Bangalore"];
+  const exams = ["ALL", "IPMAT Indore", "IPMAT Rohtak", "JIPMAT", "Bangalore Track"];
   const years = ["ALL", "2026", "2025", "2024", "2023", "2022"];
   const filtered = window.PYQ_DB_ITEMS;
-  const isIimb = window.PYQ_EXAM_FILTER === "IIM Bangalore";
+  const isIimb = window.PYQ_EXAM_FILTER === "Bangalore Track";
 
   el.innerHTML = `
     <div class="space-y-4">

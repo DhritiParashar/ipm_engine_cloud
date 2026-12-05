@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GOALisB UG & IPM Master Engine</title>
+  <title>GOALisB IPMAT & UG Management Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
@@ -14,7 +14,7 @@
           <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-white shadow">IIM</div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-bold text-base text-white">GOALisB UG & IPM Master Engine</h1>
+              <h1 class="font-bold text-base text-white">GOALisB IPMAT & UG Management Studio</h1>
               <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">9 IIMs + CUET-UG</span>
             </div>
             <p class="text-[11px] text-slate-400">Indore &bull; Rohtak &bull; Ranchi &bull; Bodh Gaya &bull; Jammu &bull; Bangalore &bull; Kozhikode &bull; Mumbai &bull; Lucknow</p>
@@ -394,7 +394,7 @@
     if (ex !== "ALL" && ex !== "IPMAT Indore" && window.PYQ_YEAR_FILTER === "ARCHIVE_2019_2021") {
       window.PYQ_YEAR_FILTER = "ALL";
     }
-    if (ex === "IIM Bangalore" && ["2022", "2023"].includes(window.PYQ_YEAR_FILTER)) {
+    if (ex === "Bangalore Track" && ["2022", "2023"].includes(window.PYQ_YEAR_FILTER)) {
       window.PYQ_YEAR_FILTER = "ALL";
     }
     if ((ex === "IIM Mumbai & Lucknow" || ex === "IIM Kozhikode BMS") && ["2022", "2023", "2024"].includes(window.PYQ_YEAR_FILTER)) {
@@ -440,7 +440,7 @@
       window.fetchAllPyqFromPostgres();
     }
     const pool = (window.PYQ_PG_CACHE && window.PYQ_PG_CACHE.length) ? window.PYQ_PG_CACHE : (window.IPM_PYQ_ARCHIVE || []);
-    const exams = ["ALL", "IPMAT Indore", "IPMAT Rohtak", "JIPMAT", "IIM Bangalore", "IIM Mumbai & Lucknow", "IIM Kozhikode BMS", "CUET-UG"];
+    const exams = ["ALL", "IPMAT Indore", "IPMAT Rohtak", "JIPMAT", "Bangalore Track", "IIM Mumbai & Lucknow", "IIM Kozhikode BMS", "CUET-UG"];
     const years = ["ALL", "2026", "2025", "2024", "2023", "2022", "ARCHIVE_2019_2021"];
 
     const normEx = (s) => String(s || "").toLowerCase().replace("iimb", "iim bangalore").trim();
@@ -455,7 +455,7 @@
       return exMatch && yrMatch;
     });
 
-    const isIimb = window.PYQ_EXAM_FILTER === "IIM Bangalore";
+    const isIimb = window.PYQ_EXAM_FILTER === "Bangalore Track";
     const isNewUg2025 = (window.PYQ_EXAM_FILTER === "IIM Mumbai & Lucknow" || window.PYQ_EXAM_FILTER === "IIM Kozhikode BMS");
     const archiveAllowed = (window.PYQ_EXAM_FILTER === "ALL" || window.PYQ_EXAM_FILTER === "IPMAT Indore");
 
@@ -1673,6 +1673,7 @@
   }, 4000);
 })();
 </script>
+
 
 
 

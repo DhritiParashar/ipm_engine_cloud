@@ -1,11 +1,11 @@
 /**
- * GOALisB UG & IPM Master Engine — Comprehensive Manifest (2026)
+ * GOALisB IPMAT & UG Management Studio — Comprehensive Manifest (2026)
  * Covers all Class 12 pass-out pathways across IIM Indore, Rohtak, Ranchi,
  * Bodh Gaya, Jammu, Bangalore (B.Sc. Econ/DS & BBA DBE), Mumbai (BS), and Lucknow.
  */
 
 window.IPM_MANIFEST = {
-  brand: "GOALisB UG & IPM Master Engine",
+  brand: "GOALisB IPMAT & UG Management Studio",
   tagline: "Unified Prep for All IIM Undergraduate & 5-Year Integrated Management Admissions",
 
   examModes: {
@@ -14,8 +14,8 @@ window.IPM_MANIFEST = {
       label: "All-IIM Comprehensive Master",
       badge: "8 IIMs Unified",
       campuses: [
-        "IIM Indore", "IIM Rohtak", "IIM Ranchi", "IIM Bodh Gaya",
-        "IIM Jammu", "IIM Bangalore", "IIM Mumbai", "IIM Lucknow"
+        "Indore 5-Yr IPM", "Rohtak 5-Yr IPM", "Ranchi 5-Yr IPM", "Bodh Gaya 5-Yr IPM",
+        "Jammu 5-Yr IPM", "Bangalore Track", "Mumbai Track", "Lucknow Track"
       ],
       programTypes: ["5-Yr IPM (BBA+MBA)", "4-Yr B.Sc./BS Hons", "3-Yr BBA/BMS"],
       totalQuestions: 100,
@@ -36,7 +36,7 @@ window.IPM_MANIFEST = {
       id: "IPMAT_INDORE_RANCHI",
       label: "IPMAT Indore & Ranchi",
       badge: "5-Yr IPM",
-      campuses: ["IIM Indore", "IIM Ranchi"],
+      campuses: ["Indore 5-Yr IPM", "Ranchi 5-Yr IPM"],
       programTypes: ["5-Year Integrated Programme in Management (BA + MBA / BBA + MBA)"],
       totalQuestions: 90,
       durationMinutes: 120,
@@ -55,7 +55,7 @@ window.IPM_MANIFEST = {
       id: "IPMAT_ROHTAK",
       label: "IPMAT Rohtak",
       badge: "5-Yr IPM",
-      campuses: ["IIM Rohtak"],
+      campuses: ["Rohtak 5-Yr IPM"],
       programTypes: ["5-Year Integrated Programme in Management (BBA + MBA)"],
       totalQuestions: 120,
       durationMinutes: 120,
@@ -74,7 +74,7 @@ window.IPM_MANIFEST = {
       id: "JIPMAT_BG_JAMMU",
       label: "JIPMAT (Bodh Gaya & Jammu)",
       badge: "5-Yr IPM",
-      campuses: ["IIM Bodh Gaya", "IIM Jammu"],
+      campuses: ["Bodh Gaya 5-Yr IPM", "Jammu 5-Yr IPM"],
       programTypes: ["5-Year Integrated Programme in Management (BBA + MBA)"],
       totalQuestions: 100,
       durationMinutes: 150,
@@ -93,7 +93,7 @@ window.IPM_MANIFEST = {
       id: "IIMB_UG_ECON_DS_DBE",
       label: "IIM Bangalore (B.Sc. Econ/DS & BBA DBE)",
       badge: "4-Yr B.Sc. / 3-Yr BBA",
-      campuses: ["IIM Bangalore"],
+      campuses: ["Bangalore Track"],
       programTypes: [
         "B.Sc. (Hons) in Economics (Minor in Data Science & Business)",
         "B.Sc. (Hons) in Data Science (Minor in Economics & Business)",
@@ -116,7 +116,7 @@ window.IPM_MANIFEST = {
       id: "IIMM_IIML_TECH_MGMT",
       label: "IIM Mumbai & IIM Lucknow (Tech-Mgmt UG)",
       badge: "4-Yr BS / Hons",
-      campuses: ["IIM Mumbai", "IIM Lucknow"],
+      campuses: ["Mumbai Track", "Lucknow Track"],
       programTypes: [
         "BS in Digital Science and Business Management (IIM Mumbai — via JEE Main)",
         "4-Yr UG in Business, Technology & Innovation (IIM Lucknow)"
