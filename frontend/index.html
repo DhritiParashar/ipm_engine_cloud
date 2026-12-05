@@ -1571,55 +1571,77 @@
 <!-- GOALISB_HEADER_NAME_HYDRATE -->
 <script>
 (function () {
-  function applyStudentName(name) {
-    if (!name) return;
-    const clean = String(name).trim();
-    if (!clean || clean === "Direct Independent Learners") return;
+  function cleanLabel(raw) {
+    const s = String(raw || "").trim();
+    if (!s || s === "undefined" || s === "null" || s === "Direct Independent Learners") return "";
+    return s;
+  }
 
-    // 1. Update known header name IDs/classes if present
+  function applyStudentName(name) {
+    const clean = cleanLabel(name);
+    if (!clean) return;
+
     ["headerUserName", "userDisplayName", "studentNameBadge", "navUserName"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = clean;
     });
 
-    // 2. Replace CBSE's "Direct Independent Learners" placeholder text node in the top bar
     document.querySelectorAll("header span, header div, nav span, nav div").forEach(el => {
-      if (el.children.length === 0 && el.textContent.trim() === "Direct Independent Learners") {
-        el.textContent = clean;
+      if (el.children.length === 0) {
+        const txt = el.textContent.trim();
+        if (txt === "Direct Independent Learners" || txt === "undefined" || txt === "null") {
+          el.textContent = clean;
+        }
       }
     });
   }
 
-  async function hydrateProfileName() {
-    // First apply immediately from localStorage if already cached
-    for (const k of ["ipm_user_profile", "cbse_user_profile", "gre_user_profile", "cat_user_profile", "gmat_user_profile", "jee_user_profile", "neet_user_profile", "goalisb_user"]) {
+  function normalizeStoredProfiles(authoritativeUser) {
+    const keys = ["ipm_user_profile", "cbse_user_profile", "gre_user_profile", "cat_user_profile", "gmat_user_profile", "jee_user_profile", "neet_user_profile", "goalisb_user"];
+    let bestName = authoritativeUser ? cleanLabel(authoritativeUser.full_name || authoritativeUser.name || (authoritativeUser.email || "").split("@")[0]) : "";
+
+    for (const k of keys) {
       try {
         const obj = JSON.parse(localStorage.getItem(k) || "null");
-        if (obj && (obj.full_name || obj.name)) {
-          applyStudentName(obj.full_name || obj.name);
-          break;
+        if (obj && typeof obj === "object") {
+          const candidate = bestName || cleanLabel(obj.full_name || obj.name || (obj.email || "").split("@")[0]);
+          if (candidate) {
+            bestName = candidate;
+            obj.full_name = candidate;
+            obj.name = candidate;
+            localStorage.setItem(k, JSON.stringify(obj));
+          }
         }
       } catch (_) {}
     }
+    if (authoritativeUser && bestName) {
+      authoritativeUser.full_name = bestName;
+      authoritativeUser.name = bestName;
+      try {
+        localStorage.setItem("ipm_user_profile", JSON.stringify(authoritativeUser));
+        localStorage.setItem("cbse_user_profile", JSON.stringify(authoritativeUser));
+        localStorage.setItem("goalisb_user", JSON.stringify(authoritativeUser));
+      } catch (_) {}
+    }
+    if (bestName) applyStudentName(bestName);
+  }
 
-    // Then verify & sync authoritative full_name from Neon PostgreSQL (/api/auth/me)
+  async function hydrateProfileName() {
+    normalizeStoredProfiles(null);
     const tok = localStorage.getItem("ipm_auth_token") || localStorage.getItem("goalisb_auth_token") || localStorage.getItem("goalisb_token") || "";
     if (!tok || tok.startsWith("tok_")) return;
     try {
       const r = await fetch("/api/auth/me?token=" + encodeURIComponent(tok));
       const d = await r.json();
-      if (d && d.ok && d.user && d.user.full_name) {
-        applyStudentName(d.user.full_name);
-        try {
-          localStorage.setItem("ipm_user_profile", JSON.stringify(d.user));
-          localStorage.setItem("goalisb_user", JSON.stringify(d.user));
-        } catch (_) {}
+      if (d && d.ok && d.user) {
+        normalizeStoredProfiles(d.user);
       }
     } catch (_) {}
   }
 
   window.addEventListener("DOMContentLoaded", hydrateProfileName);
-  setTimeout(hydrateProfileName, 800);
+  setTimeout(hydrateProfileName, 300);
+  setTimeout(hydrateProfileName, 1200);
 })();
 </script>
 
