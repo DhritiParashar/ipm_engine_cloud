@@ -1,3 +1,22 @@
+# GOALISB_DEDUP_UPSERT_GUARD
+def _goalisb_dedup_rows(rows):
+    if not isinstance(rows, (list, tuple)) or not rows:
+        return rows
+    if not isinstance(rows[0], dict):
+        return rows
+    seen = {}
+    for idx, item in enumerate(rows):
+        key = (
+            item.get("qc")
+            or item.get("question_code")
+            or item.get("code")
+            or item.get("slug")
+            or item.get("id")
+            or f"__row_{idx}"
+        )
+        seen[str(key)] = item
+    return list(seen.values())
+
 # NEON_ONLY_SAFE_GUARD
 import os, pathlib
 def _require_neon_url():
